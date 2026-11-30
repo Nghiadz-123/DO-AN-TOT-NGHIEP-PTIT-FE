@@ -3,10 +3,11 @@ import { CircleCheck, KeyRound, TriangleAlert } from 'lucide-react'
 import PasswordInput from '@/components/common/PasswordInput'
 import useAuth from '@/hooks/useAuth'
 import { getErrorMessage } from '@/utils/formatters'
+import { getPasswordError, NEW_PASSWORD_HINT } from '@/utils/passwordPolicy'
 
 // Đổi mật khẩu cho người dùng đang đăng nhập (dùng ở trang hồ sơ ứng viên và tài khoản NTD)
 export default function ChangePasswordForm() {
-  const { changePassword } = useAuth()
+  const { user, changePassword } = useAuth()
   const empty = { currentPassword: '', newPassword: '', confirmPassword: '' }
   const [form, setForm] = useState(empty)
   const [message, setMessage] = useState(null)
@@ -16,7 +17,11 @@ export default function ChangePasswordForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (form.newPassword.length < 8) return setMessage({ type: 'error', text: 'Mật khẩu mới phải có ít nhất 8 ký tự.' })
+    const passwordError = getPasswordError(form.newPassword, user?.email)
+    if (passwordError) return setMessage({ type: 'error', text: passwordError })
+    if (form.newPassword === form.currentPassword) {
+      return setMessage({ type: 'error', text: 'Mật khẩu mới phải khác mật khẩu hiện tại.' })
+    }
     if (form.newPassword !== form.confirmPassword) {
       return setMessage({ type: 'error', text: 'Mật khẩu xác nhận không khớp.' })
     }
@@ -67,7 +72,7 @@ export default function ChangePasswordForm() {
             onChange={set('newPassword')}
           />
           <small id="newPassword-hint" className="field-hint">
-            Tối thiểu 8 ký tự.
+            {NEW_PASSWORD_HINT}
           </small>
         </div>
         <div className="form-group">

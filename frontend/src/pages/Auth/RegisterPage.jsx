@@ -6,6 +6,7 @@ import AuthAside from '@/components/layout/AuthAside'
 import useAuth from '@/hooks/useAuth'
 import { FEATURES, ROLES } from '@/utils/constants'
 import { getErrorMessage } from '@/utils/formatters'
+import { getPasswordError, PASSWORD_HINT } from '@/utils/passwordPolicy'
 
 // Chi cho phep dang ky candidate va recruiter, khong cho dang ky admin
 const ROLE_OPTIONS = [
@@ -50,7 +51,8 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (form.password.length < 8) return setError('Mật khẩu phải có ít nhất 8 ký tự.')
+    const passwordError = getPasswordError(form.password, form.email)
+    if (passwordError) return setError(passwordError)
     if (form.password !== form.confirmPassword) return setError('Mật khẩu xác nhận không khớp.')
 
     setSubmitting(true)
@@ -166,7 +168,7 @@ export default function RegisterPage() {
             </div>
           </div>
           <p id="password-hint" className="field-hint auth-password-hint">
-            Mật khẩu tối thiểu 8 ký tự, không quá đơn giản hoặc chỉ gồm chữ số.
+            {PASSWORD_HINT}
           </p>
           <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={submitting}>
             {submitting ? <span className="spinner" aria-hidden="true" /> : <UserPlus />}
