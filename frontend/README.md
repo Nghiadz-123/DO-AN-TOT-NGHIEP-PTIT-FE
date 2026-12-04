@@ -82,7 +82,7 @@ VITE_API_URL=http://localhost:8000/api/v1
 | Ứng viên | `/profile` | Hồ sơ cá nhân và mong muốn công việc (vị trí, nơi làm việc, cấp bậc, lương) |
 | Nhà tuyển dụng | `/recruiter` | Tổng quan, thống kê hồ sơ, pipeline tuyển dụng |
 | Nhà tuyển dụng | `/recruiter/jobs`, `/recruiter/jobs/new` | Quản lý tin (lọc theo trạng thái, tìm kiếm, phân trang); lưu nháp / đăng / tạm dừng / đóng / mở lại / xóa |
-| Nhà tuyển dụng | `/recruiter/applicants` | Lọc hồ sơ theo tin, trạng thái, từ khóa; chuyển trạng thái |
+| Nhà tuyển dụng | `/recruiter/applicants` | Lọc hồ sơ theo tin, trạng thái, từ khóa; chuyển trạng thái; xuất Excel mọi hồ sơ khớp bộ lọc (`employer/applications/export/`) |
 | Nhà tuyển dụng | `/recruiter/applicants/:id` | Thông tin ứng viên, xem / tải CV, chuyển trạng thái kèm ghi chú, chấm sao, lịch sử xử lý |
 | Nhà tuyển dụng | `/recruiter/talent-pool` | Tìm ứng viên công khai CV (từ khóa cả trong nội dung CV, địa điểm, cấp bậc), xem CV, gửi thư mời ứng tuyển |
 | Nhà tuyển dụng | `/recruiter/talents` | Ứng viên phù hợp với từng tin (điểm, kỹ năng đáp ứng / còn thiếu), gửi thư mời ứng tuyển |

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { BriefcaseBusiness, Plus, RefreshCw, Search, Sparkles, TriangleAlert, Users } from 'lucide-react'
+import { BriefcaseBusiness, FileSpreadsheet, Plus, RefreshCw, Search, Sparkles, TriangleAlert, Users } from 'lucide-react'
 import applicationApi from '@/api/applicationApi'
 import jobApi from '@/api/jobApi'
 import ActiveFilters from '@/components/common/ActiveFilters'
@@ -14,7 +14,7 @@ import { SkeletonLines } from '@/components/common/Skeleton'
 import StatCard from '@/components/common/StatCard'
 import useFetch from '@/hooks/useFetch'
 import { AI_RECOMMENDATION, APPLICATION_STATUS, FEATURES, PAGE_SIZE } from '@/utils/constants'
-import { formatDate, getErrorMessage } from '@/utils/formatters'
+import { formatDate, getErrorMessage, saveBlob } from '@/utils/formatters'
 
 const ORDERINGS = { newest: '-applied_at', oldest: 'applied_at' }
 const byAiScore = (a, b) => (b.aiReview?.score ?? -1) - (a.aiReview?.score ?? -1)
@@ -45,6 +45,7 @@ export default function ApplicantsPage() {
   const status = searchParams.get('status') ?? ''
   const keyword = searchParams.get('q') ?? ''
   const sort = searchParams.get('sort') ?? (FEATURES.ai ? 'score' : 'newest')
+  const ordering = ORDERINGS[sort] ?? ORDERINGS.newest
   const page = Number(searchParams.get('page') ?? 1)
   const [search, setSearch] = useState(keyword)
 
@@ -58,7 +59,7 @@ export default function ApplicantsPage() {
         jobId,
         status,
         keyword,
-        ordering: ORDERINGS[sort] ?? ORDERINGS.newest,
+        ordering,
         page,
         pageSize: PAGE_SIZE,
       }),
@@ -72,6 +73,7 @@ export default function ApplicantsPage() {
   const [rejecting, setRejecting] = useState(null) // hồ sơ đang chờ nhập lý do từ chối
   const [reason, setReason] = useState('')
   const [invitingPotential, setInvitingPotential] = useState(false)
+  const [exporting, setExporting] = useState(false)
 
   const setParams = (changes) => {
     const next = new URLSearchParams(searchParams)
@@ -80,7 +82,8 @@ export default function ApplicantsPage() {
     setSearchParams(next)
   }
 
-  const header = (
+  // actions: nút bên phải tiêu đề (chỉ truyền khi đã tải xong danh sách tin)
+  const header = (actions = null) => (
     <div className="page-header">
       <div>
         <h1>{FEATURES.ai ? 'Ứng viên & AI sàng lọc' : 'Ứng viên'}</h1>
@@ -90,13 +93,14 @@ export default function ApplicantsPage() {
             : 'Xem hồ sơ và chuyển ứng viên qua các vòng tuyển dụng'}
         </p>
       </div>
+      {actions}
     </div>
   )
 
   if (loadingJobs) {
     return (
       <>
-        {header}
+        {header()}
         <div className="card">
           <SkeletonLines lines={5} label="Đang tải danh sách ứng viên" />
         </div>
@@ -106,7 +110,7 @@ export default function ApplicantsPage() {
   if (jobsError) {
     return (
       <>
-        {header}
+        {header()}
         <ErrorState message={jobsError} onRetry={reloadJobs} />
       </>
     )
@@ -115,7 +119,7 @@ export default function ApplicantsPage() {
   if (!jobs.length) {
     return (
       <>
-        {header}
+        {header()}
         <EmptyState
           icon={BriefcaseBusiness}
           title="Chưa có tin tuyển dụng"
@@ -211,9 +215,36 @@ export default function ApplicantsPage() {
     setParams({ jobId: '', status: '', q: '' })
   }
 
+  // Xuất mọi hồ sơ khớp bộ lọc đang chọn (mọi trang, cùng thứ tự sắp xếp) ra file Excel
+  const exportExcel = async () => {
+    setExporting(true)
+    setActionError('')
+    try {
+      const { blob, fileName } = await applicationApi.exportExcel({ jobId, status, keyword, ordering })
+      saveBlob(blob, fileName || 'Danh sách ứng viên.xlsx')
+    } catch (err) {
+      setActionError(getErrorMessage(err))
+    } finally {
+      setExporting(false)
+    }
+  }
+
   return (
     <>
-      {header}
+      {header(
+        <div className="actions">
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={exportExcel}
+            disabled={exporting || loading || !data?.count}
+            title={data?.count ? `Xuất ${data.count} hồ sơ khớp bộ lọc hiện tại (mọi trang) ra file Excel` : undefined}
+          >
+            {exporting ? <span className="spinner" aria-hidden="true" /> : <FileSpreadsheet />}
+            {exporting ? 'Đang xuất...' : 'Xuất Excel'}
+          </button>
+        </div>,
+      )}
 
       <div className="card toolbar">
         <div className="toolbar-fields">

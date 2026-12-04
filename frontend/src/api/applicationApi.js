@@ -34,6 +34,9 @@ const applicationApi = {
     toApplication(await axiosClient.patch(`/employer/applications/${id}/`, { recruiter_rating: rating })),
   // Trả về { blob, fileName }
   downloadCv: (id) => fetchFile(`/employer/applications/${id}/cv/`),
+  // File Excel mọi hồ sơ khớp bộ lọc (không phân trang), cùng tham số với list. Trả về { blob, fileName }
+  exportExcel: ({ jobId, status, keyword, ordering } = {}) =>
+    fetchFile('/employer/applications/export/', toQuery({ jobId, status, keyword, ordering })),
 
   // AI sàng lọc hồ sơ: backend chưa có, chỉ gọi khi FEATURES.ai bật
   screenByJob: (jobId) => axiosClient.post(`/jobs/${jobId}/applications/ai-screen/`),
