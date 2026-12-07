@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Check, FileUp, Lightbulb, SearchX, Sparkles, TriangleAlert } from 'lucide-react'
+import { Check, FileUp, Lightbulb, SearchX, Sparkles } from 'lucide-react'
 import aiApi from '@/api/aiApi'
 import cvApi from '@/api/cvApi'
 import AiProgress from '@/components/common/AiProgress'
@@ -10,7 +10,6 @@ import { SkeletonCards } from '@/components/common/Skeleton'
 import CVNotReady from '@/components/cv/CVNotReady'
 import JobCard from '@/components/jobs/JobCard'
 import useFetch from '@/hooks/useFetch'
-import { getErrorMessage } from '@/utils/formatters'
 
 const SCORE_FILTERS = [
   { value: 0, label: 'Tất cả' },
@@ -19,27 +18,9 @@ const SCORE_FILTERS = [
 ]
 const LIMIT = 20
 
-// Kết quả AI đánh giá chi tiết mức độ phù hợp của CV với một tin
-function AIEvaluationBox({ evaluation }) {
-  return (
-    <div className="ai-box">
-      <p className="ai-box-title">
-        <Sparkles />
-        AI đánh giá chi tiết: <span className="ai-box-score">{evaluation.score}/100</span>
-      </p>
-      {evaluation.reason && <p>{evaluation.reason}</p>}
-      {evaluation.missingSkills.length > 0 && (
-        <p className="text-muted small">Còn thiếu: {evaluation.missingSkills.join(', ')}</p>
-      )}
-    </div>
-  )
-}
-
 export default function RecommendedJobsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [minScore, setMinScore] = useState(0)
-  const [evaluatingId, setEvaluatingId] = useState(null)
-  const [actionError, setActionError] = useState('')
   const { data: cvs, loading: loadingCvs } = useFetch(() => cvApi.getMine(), [])
 
   const cv = cvs?.find((c) => c.id === searchParams.get('cvId')) ?? cvs?.find((c) => c.isDefault) ?? cvs?.[0]
@@ -48,23 +29,8 @@ export default function RecommendedJobsPage() {
     data: recommendations,
     loading,
     error,
-    setData: setRecommendations,
     reload,
   } = useFetch(() => (ready ? aiApi.getRecommendedJobs(cv.id, { limit: LIMIT }) : Promise.resolve(null)), [cv?.id, ready])
-
-  const evaluate = async (jobId) => {
-    setEvaluatingId(jobId)
-    setActionError('')
-    try {
-      const updated = await aiApi.evaluateJob(cv.id, jobId)
-      // Giữ nguyên vị trí thẻ (không sắp xếp lại khi điểm thay đổi)
-      setRecommendations((list) => list.map((item) => (item.job.id === jobId ? updated : item)))
-    } catch (err) {
-      setActionError(getErrorMessage(err))
-    } finally {
-      setEvaluatingId(null)
-    }
-  }
 
   if (loadingCvs) return <SkeletonCards count={4} className="grid grid-2" label="Đang tải CV" />
 
@@ -128,12 +94,6 @@ export default function RecommendedJobsPage() {
       </div>
 
       {!ready && <CVNotReady cv={cv} />}
-      {actionError && (
-        <div className="alert alert-error" role="alert">
-          <TriangleAlert />
-          <div className="alert-content">{actionError}</div>
-        </div>
-      )}
       {loading && (
         <>
           <AiProgress text="AI đang tìm công việc phù hợp, lần đầu có thể mất 10-20 giây..." />
@@ -159,22 +119,7 @@ export default function RecommendedJobsPage() {
           {visible.length ? (
             <div className="grid grid-2">
               {visible.map(({ job, match }) => (
-                <JobCard key={job.id} job={job} match={match}>
-                  {match.aiEvaluation && <AIEvaluationBox evaluation={match.aiEvaluation} />}
-                  {!match.aiEvaluation && (
-                    <div className="actions">
-                      <button
-                        type="button"
-                        className="btn btn-outline btn-sm"
-                        disabled={Boolean(evaluatingId)}
-                        onClick={() => evaluate(job.id)}
-                      >
-                        {evaluatingId === job.id ? <span className="spinner" aria-hidden="true" /> : <Sparkles />}
-                        {evaluatingId === job.id ? 'AI đang đánh giá...' : 'AI đánh giá chi tiết'}
-                      </button>
-                    </div>
-                  )}
-                </JobCard>
+                <JobCard key={job.id} job={job} match={match} />
               ))}
             </div>
           ) : (
