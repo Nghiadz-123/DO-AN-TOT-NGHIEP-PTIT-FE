@@ -9,7 +9,6 @@ import useAuth from '@/hooks/useAuth'
 import useFetch from '@/hooks/useFetch'
 import { getErrorMessage } from '@/utils/formatters'
 
-// Khớp backend invitations.services.MESSAGE_MAX_LENGTH
 const MESSAGE_MAX = 2000
 
 const defaultMessage = (user, candidateName, jobTitle) =>
@@ -17,16 +16,14 @@ const defaultMessage = (user, candidateName, jobTitle) =>
   `Hồ sơ của bạn rất phù hợp với vị trí "${jobTitle}" công ty đang tuyển. ` +
   'Mời bạn xem chi tiết tin tuyển dụng và nộp hồ sơ nhé!'
 
-// Nhà tuyển dụng gửi thư mời ứng tuyển. candidate = { id, fullName }; jobId: tin chọn sẵn (tùy chọn)
 export default function InviteModal({ candidate, jobId: initialJobId, onClose, onSent }) {
   const { user } = useAuth()
   const { data: jobsPage, loading, error: loadError } = useFetch(() => jobApi.getMine({ pageSize: 100 }), [])
   const [jobId, setJobId] = useState(initialJobId ?? '')
-  const [message, setMessage] = useState(null) // null: dùng thư mẫu theo tin đang chọn
+  const [message, setMessage] = useState(null)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
 
-  // Chỉ mời ứng tuyển vào tin đang nhận hồ sơ
   const openJobs = (jobsPage?.results ?? []).filter((j) => j.status === 'published')
   const job = openJobs.find((j) => j.id === jobId) ?? openJobs[0]
   const text = message ?? (job ? defaultMessage(user, candidate.fullName, job.title) : '')

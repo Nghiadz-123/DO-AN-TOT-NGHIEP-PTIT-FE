@@ -24,8 +24,8 @@ export default function TalentPoolPage() {
   const level = searchParams.get('level') ?? ''
   const page = Number(searchParams.get('page') ?? 1)
   const [search, setSearch] = useState(keyword)
-  const [viewing, setViewing] = useState(null) // ứng viên đang xem CV
-  const [inviting, setInviting] = useState(null) // ứng viên đang mở hộp gửi thư mời
+  const [viewing, setViewing] = useState(null)
+  const [inviting, setInviting] = useState(null)
   const [notice, setNotice] = useState('')
   const locations = useLocations()
 

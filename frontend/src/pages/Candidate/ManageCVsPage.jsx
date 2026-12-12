@@ -34,10 +34,9 @@ const PDF_MIME = 'application/pdf'
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 const VIEWABLE_TYPES = [PDF_MIME, DOCX_MIME]
 
-// Hiển thị DOCX ngay trên trang (thư viện chỉ tải khi cần xem)
 function DocxViewer({ blob, title }) {
   const containerRef = useRef(null)
-  const [failedBlob, setFailedBlob] = useState(null) // lỗi gắn với đúng file đang xem
+  const [failedBlob, setFailedBlob] = useState(null)
 
   useEffect(() => {
     let active = true
@@ -67,23 +66,21 @@ export default function ManageCVsPage() {
   const [flash] = useState(location.state?.message ?? '')
   const [actionError, setActionError] = useState('')
   const [busyId, setBusyId] = useState(null)
-  const [preview, setPreview] = useState(null) // { cv, url }
+  const [preview, setPreview] = useState(null)
   const [savingPublic, setSavingPublic] = useState(false)
-  const [deleting, setDeleting] = useState(null) // CV đang chờ xác nhận xóa
+  const [deleting, setDeleting] = useState(null)
   const previewRef = useRef(null)
 
   const { data: cvs, loading, error, reload } = useFetch(() => cvApi.getMine(), [])
   const { data: profile, setData: setProfile } = useFetch(() => candidateApi.getProfile(), [])
   const isPublic = Boolean(profile?.isPublic)
   const defaultCv = cvs?.find((cv) => cv.isDefault)
-  // Điểm AI đã chấm của từng CV (chỉ đọc kết quả đã lưu, không gọi AI); lỗi thì coi như chưa chấm
   const { data: analyses } = useFetch(
     () => (FEATURES.candidateAi ? aiApi.getAnalyses().catch(() => []) : Promise.resolve([])),
     [],
   )
   const scores = Object.fromEntries((analyses ?? []).map((a) => [a.cvId, a.score?.total]))
 
-  // Thông báo sau khi lưu chỉ hiện một lần: xóa state để tải lại trang không hiện lại
   useEffect(() => {
     if (location.state?.message) navigate(location.pathname, { replace: true })
   }, [location, navigate])

@@ -8,7 +8,6 @@ import { getErrorMessage } from '@/utils/formatters'
 const blankExperience = () => ({ role: '', company: '', period: '', description: '' })
 const blankEducation = () => ({ degree: '', school: '', period: '', description: '' })
 
-// Điền sẵn từ tài khoản (toUser chỉ có họ tên, email, SĐT, chức danh); các mục còn lại ứng viên tự nhập
 function initialCV(user) {
   return {
     fullName: user?.fullName || '', title: user?.headline || '', email: user?.email || '',
@@ -33,7 +32,7 @@ export default function CVBuilderPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [saveMessage, setSaveMessage] = useState(null)
-  const [savedCV, setSavedCV] = useState(null) // CV thật trong "CV của tôi" được dựng từ nội dung đã lưu
+  const [savedCV, setSavedCV] = useState(null)
   const skills = useMemo(() => cv.skills.split(',').map((skill) => skill.trim()).filter(Boolean), [cv.skills])
 
   useEffect(() => {
@@ -108,7 +107,6 @@ export default function CVBuilderPage() {
 
       <div className="cv-builder-layout">
         <form className="cv-builder-form" onSubmit={(event) => event.preventDefault()}>
-          {/* Khóa form khi đang tải nội dung đã lưu, tránh chữ vừa gõ bị ghi đè */}
           <fieldset className="cv-builder-fieldset" disabled={loading}>
             <section className="card cv-form-section"><SectionTitle number="01" title="Thông tin cá nhân" description="Thông tin để nhà tuyển dụng liên hệ với bạn." />
               <div className="cv-form-grid">

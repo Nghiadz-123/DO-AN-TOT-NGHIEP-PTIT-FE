@@ -1,4 +1,3 @@
-// Lương hiển thị theo "triệu" (API thật trả VND, đã quy đổi ở src/api/adapters.js)
 export function formatSalary(min, max, negotiable = false) {
   if (!min && !max) return 'Thỏa thuận'
   const suffix = negotiable ? ' (thỏa thuận)' : ''
@@ -38,7 +37,6 @@ export function isExpired(deadline) {
   return deadline ? new Date(deadline) < new Date(new Date().toDateString()) : false
 }
 
-// Thông điệp lỗi từ response backend: { detail, code, errors }
 export function getErrorMessage(error) {
   const data = error?.response?.data
   if (typeof data?.detail === 'string' && data.detail) return data.detail
@@ -52,7 +50,6 @@ export function getErrorMessage(error) {
   return error?.message || 'Đã có lỗi xảy ra, vui lòng thử lại.'
 }
 
-// Lưu file (Blob) về máy
 export function saveBlob(blob, fileName) {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')

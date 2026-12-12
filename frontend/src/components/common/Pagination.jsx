@@ -1,6 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
-// Phân trang theo response chuẩn của API: { count, totalPages, page }
 export default function Pagination({ page, totalPages, count, onChange }) {
   if (!totalPages || totalPages <= 1) return null
 

@@ -1,7 +1,5 @@
 import { X } from 'lucide-react'
 
-// Hàng chip "bộ lọc đang áp dụng": bỏ từng bộ lọc hoặc xóa tất cả
-// items: [{ key, label, value }]
 export default function ActiveFilters({ items, onRemove, onClear }) {
   if (!items.length) return null
 

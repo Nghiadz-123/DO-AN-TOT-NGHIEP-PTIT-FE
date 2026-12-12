@@ -1,6 +1,5 @@
 import { Sparkles } from 'lucide-react'
 
-// Trạng thái chờ AI (5–20 giây): nói rõ đang làm gì và mất bao lâu, thay cho vòng xoay trơn
 export default function AiProgress({ text, hint = 'Kết quả sẽ hiện ngay tại đây khi AI xử lý xong.' }) {
   return (
     <div className="ai-progress" role="status" aria-live="polite">

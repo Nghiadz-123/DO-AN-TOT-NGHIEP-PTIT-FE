@@ -8,7 +8,6 @@ import { FEATURES, ROLES } from '@/utils/constants'
 import { getErrorMessage } from '@/utils/formatters'
 import { getPasswordError, PASSWORD_HINT } from '@/utils/passwordPolicy'
 
-// Chi cho phep dang ky candidate va recruiter, khong cho dang ky admin
 const ROLE_OPTIONS = [
   {
     value: ROLES.CANDIDATE,
@@ -24,9 +23,6 @@ const ROLE_OPTIONS = [
   },
 ]
 
-// Trang đích sau khi đăng ký. Dùng chung cho guard bên dưới: khi user vừa được tạo, guard render trước
-// lệnh navigate nên hai nơi phải cùng đích
-// Ứng viên mới chưa có CV -> trang tải CV
 const homeOf = (user) =>
   user.role === ROLES.RECRUITER ? '/recruiter' : FEATURES.candidateAi ? '/cv-analysis' : '/cv/new'
 
@@ -81,7 +77,6 @@ export default function RegisterPage() {
             <div className="role-picker">
               {ROLE_OPTIONS.map((r) => (
                 <label key={r.value} className={`role-option ${form.role === r.value ? 'selected' : ''}`}>
-                  {/* Ẩn kiểu visually-hidden (không phải display:none) để vẫn chọn được bằng bàn phím */}
                   <input
                     type="radio"
                     name="role"

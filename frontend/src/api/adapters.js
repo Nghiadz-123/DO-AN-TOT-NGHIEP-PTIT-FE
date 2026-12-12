@@ -1,5 +1,3 @@
-// Chuyển đổi giữa dữ liệu backend (snake_case, lương theo VND) và view-model của giao diện
-// (camelCase, lương theo "triệu").
 import { splitLines } from '@/utils/text'
 
 const MILLION = 1_000_000
@@ -7,7 +5,6 @@ const MILLION = 1_000_000
 export const toMillion = (vnd) => (vnd == null ? null : vnd / MILLION)
 export const toVnd = (million) => (million === '' || million == null ? null : Math.round(Number(million) * MILLION))
 
-// Bỏ tham số rỗng để không gửi ?status=&q=
 export const cleanParams = (params) =>
   Object.fromEntries(Object.entries(params).filter(([, v]) => v !== '' && v != null && !(Array.isArray(v) && !v.length)))
 
@@ -19,7 +16,6 @@ export const toPage = (data, mapItem) => ({
   results: data.results.map(mapItem),
 })
 
-// ---------------------------------------------------------------- tài khoản
 export function toUser(dto) {
   const profile = dto.profile ?? {}
   return {
@@ -33,13 +29,11 @@ export function toUser(dto) {
     companyId: profile.company?.id ?? null,
     companyName: profile.company?.name ?? '',
     companyLogo: profile.company?.logo_url ?? null,
-    // Ứng viên
     headline: profile.headline ?? '',
     cvCount: profile.cv_count ?? 0,
   }
 }
 
-// ---------------------------------------------------------------- hồ sơ ứng viên
 export const toCandidateProfile = (dto) => ({
   fullName: dto.full_name ?? '',
   email: dto.email,
@@ -91,7 +85,6 @@ export const toRecruiterProfile = (dto) => ({
   joinedAt: dto.joined_at,
 })
 
-// ---------------------------------------------------------------- công ty
 export const toCompany = (dto) => ({
   id: dto.id,
   name: dto.name,
@@ -123,7 +116,6 @@ export const fromCompanyForm = (form) => ({
   description: form.description,
 })
 
-// ---------------------------------------------------------------- danh bạ công ty (công khai)
 export const toPublicCompany = (dto) => ({
   id: dto.id,
   name: dto.name,
@@ -134,15 +126,13 @@ export const toPublicCompany = (dto) => ({
   industryId: dto.industry?.id ?? '',
   companySize: dto.company_size ?? '',
   openJobCount: dto.open_job_count ?? 0,
-  // Chỉ có ở hồ sơ công ty
   website: dto.website ?? '',
   address: dto.address ?? '',
   foundedYear: dto.founded_year ?? null,
   description: dto.description ?? '',
-  favoritedAt: dto.favorited_at ?? null, // chỉ có trong danh sách yêu thích
+  favoritedAt: dto.favorited_at ?? null,
 })
 
-// ---------------------------------------------------------------- tin tuyển dụng
 export const toJob = (dto) => ({
   id: dto.id,
   title: dto.title,
@@ -174,7 +164,7 @@ export const toJob = (dto) => ({
   applicantCount: dto.applicant_count ?? dto.application_count ?? 0,
   pendingCount: dto.new_applicant_count ?? 0,
   allowedActions: dto.allowed_actions ?? [],
-  favoritedAt: dto.favorited_at ?? null, // chỉ có trong danh sách yêu thích
+  favoritedAt: dto.favorited_at ?? null,
 })
 
 export const fromJobForm = (form) => ({
@@ -197,7 +187,6 @@ export const fromJobForm = (form) => ({
   skills: form.skills.map((name) => ({ name })),
 })
 
-// ---------------------------------------------------------------- hồ sơ ứng tuyển
 const toCandidate = (dto) => ({
   id: dto.id,
   fullName: dto.full_name,
@@ -237,7 +226,7 @@ export const toApplication = (dto) => ({
     changedBy: h.changed_by?.full_name ?? null,
     createdAt: h.created_at,
   })),
-  aiReview: null, // module AI chưa có ở backend giai đoạn này
+  aiReview: null,
 })
 
 export const toDashboard = (dto) => ({
@@ -251,8 +240,6 @@ export const toDashboard = (dto) => ({
   avgAiScore: null,
 })
 
-// ---------------------------------------------------------------- CV ứng viên
-// Backend lưu CV là file + tên; mong muốn công việc nằm ở hồ sơ ứng viên (toCandidateProfile)
 export const toCV = (dto) => ({
   id: dto.id,
   title: dto.title ?? '',
@@ -266,14 +253,12 @@ export const toCV = (dto) => ({
   applicationCount: dto.application_count ?? 0,
   uploadedAt: dto.created_at,
   updatedAt: dto.updated_at ?? dto.created_at,
-  rawText: dto.raw_text ?? '', // chỉ có ở API chi tiết
-  parsed: dto.parsed_data ?? null, // { stats, contact } do parser bóc tách (không dùng AI)
+  rawText: dto.raw_text ?? '',
+  parsed: dto.parsed_data ?? null,
 })
 
-// ---------------------------------------------------------------- AI cho ứng viên (backend apps/ai)
 const joinRange = (start, end) => [start, end].filter(Boolean).join(' - ')
 
-// Thông tin AI bóc tách từ CV, theo dạng component CVParsedInfo hiển thị
 const toCVProfile = (dto) => ({
   fullName: dto.full_name ?? '',
   title: dto.title ?? '',
@@ -299,7 +284,6 @@ const toCVProfile = (dto) => ({
   languages: dto.languages ?? [],
 })
 
-// Kết quả AI của một CV; chức năng chưa chạy thì score / suggestions / profile là null
 export const toCVAnalysis = (dto) => ({
   cvId: dto.cv_id,
   profile: dto.profile ? toCVProfile(dto.profile) : null,
@@ -321,7 +305,6 @@ export const toCVAnalysis = (dto) => ({
       jobIds: s.job_ids ?? [],
     })),
     missingKeywords: dto.suggestions.missing_keywords ?? [],
-    // Các việc làm được gợi ý cho CV, đã gửi kèm cho AI làm căn cứ
     referenceJobs: (dto.suggestions.reference_jobs ?? []).map((j) => ({
       id: j.id,
       title: j.title,
@@ -332,7 +315,6 @@ export const toCVAnalysis = (dto) => ({
   },
 })
 
-// Một việc làm được gợi ý: { job, match } (match theo dạng JobCard hiển thị)
 export const toJobRecommendation = (dto) => ({
   job: toJob(dto.job),
   match: {
@@ -352,7 +334,6 @@ export const toJobRecommendation = (dto) => ({
   },
 })
 
-// ---------------------------------------------------------------- đơn ứng tuyển (phía ứng viên)
 export const toMyApplication = (dto) => ({
   id: dto.id,
   jobId: dto.job.id,
@@ -378,7 +359,6 @@ export const toMyApplication = (dto) => ({
   })),
 })
 
-// ---------------------------------------------------------------- tìm ứng viên (nhà tuyển dụng)
 const toTalentCandidate = (dto) => ({
   id: dto.id,
   fullName: dto.full_name,
@@ -402,23 +382,20 @@ const toTalentCV = (dto) => ({
 
 const toInvitationJob = (dto) => ({ id: dto.id, title: dto.title, status: dto.status })
 
-// Thư mời gần nhất công ty đã gửi cho ứng viên (ở trang Ứng viên phù hợp: thư của chính tin đang xem)
 const toTalentInvitation = (dto) =>
   dto && { id: dto.id, job: toInvitationJob(dto.job), status: dto.status, readAt: dto.read_at, createdAt: dto.created_at }
 
-// Ứng viên công khai CV (trang Tìm ứng viên)
 export const toTalentProfile = (dto) => ({
   candidate: toTalentCandidate(dto.candidate),
   cv: toTalentCV(dto.cv),
   invitation: toTalentInvitation(dto.invitation),
 })
 
-// Ứng viên phù hợp với một tin (trang Ứng viên phù hợp)
 export const toTalent = (dto) => ({
   candidate: toTalentCandidate(dto.candidate),
   cv: toTalentCV(dto.cv),
   score: dto.score,
-  breakdown: dto.breakdown, // { skills, experience, level, location }
+  breakdown: dto.breakdown,
   matchedSkills: dto.matched_skills ?? [],
   missingSkills: dto.missing_skills ?? [],
   reasons: dto.reasons ?? [],
@@ -426,22 +403,19 @@ export const toTalent = (dto) => ({
   invitation: toTalentInvitation(dto.invitation),
 })
 
-// ---------------------------------------------------------------- thư mời ứng tuyển
 const toInvitationBase = (dto) => ({
   id: dto.id,
   sender: dto.sender && { fullName: dto.sender.full_name, position: dto.sender.position ?? '' },
   message: dto.message ?? '',
-  status: dto.status, // pending | accepted | declined
+  status: dto.status,
   readAt: dto.read_at,
   respondedAt: dto.responded_at,
   applicationId: dto.application_id ?? null,
   createdAt: dto.created_at,
 })
 
-// Thư ứng viên nhận được: job theo dạng toJob (công ty, địa điểm, lương...)
 export const toInvitation = (dto) => ({ ...toInvitationBase(dto), job: toJob(dto.job) })
 
-// Thư công ty đã gửi
 export const toSentInvitation = (dto) => ({
   ...toInvitationBase(dto),
   job: toInvitationJob(dto.job),

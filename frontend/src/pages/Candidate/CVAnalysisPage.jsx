@@ -31,24 +31,22 @@ export default function CVAnalysisPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { data: cvs, loading, error, setData: setCvs, reload } = useFetch(() => cvApi.getMine(), [])
   const { data: analyses, setData: setAnalyses } = useFetch(async () => byCv(await aiApi.getAnalyses()), [])
-  const [busy, setBusy] = useState(null) // { cvId, action: 'score' | 'suggestions' }
+  const [busy, setBusy] = useState(null)
   const [uploading, setUploading] = useState(false)
   const [actionError, setActionError] = useState('')
-  const [deleting, setDeleting] = useState(null) // CV đang chờ xác nhận xóa
+  const [deleting, setDeleting] = useState(null)
   const tabRefs = useRef({})
 
   const tab = TABS.some((t) => t.key === searchParams.get('tab')) ? searchParams.get('tab') : 'score'
   const selected = cvs?.find((c) => c.id === searchParams.get('cvId')) ?? cvs?.find((c) => c.isDefault) ?? cvs?.[0]
   const analysis = selected ? analyses?.[selected.id] : null
 
-  // CV / tab nằm trên URL để trang khác dẫn link tới đúng chỗ
   const updateParams = (changes) => {
     const next = new URLSearchParams(searchParams)
     Object.entries(changes).forEach(([key, value]) => (value ? next.set(key, value) : next.delete(key)))
     setSearchParams(next, { replace: true })
   }
 
-  // Tab theo mẫu WAI-ARIA: mũi tên trái / phải, Home / End chuyển tab
   const onTabKeyDown = (e) => {
     const index = TABS.findIndex((t) => t.key === tab)
     const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: TABS.length - 1 }
@@ -89,7 +87,7 @@ export default function CVAnalysisPage() {
     } finally {
       setUploading(false)
     }
-    if (cv.parseStatus === 'completed') await runAi(cv, 'score') // tự động chấm điểm ngay sau khi tải lên
+    if (cv.parseStatus === 'completed') await runAi(cv, 'score')
   }
 
   const confirmDelete = async () => {

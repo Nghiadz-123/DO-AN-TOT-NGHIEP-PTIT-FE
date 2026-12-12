@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 
-// Thẻ số liệu tổng quan (NTD, quản trị). to: cả thẻ là liên kết tới danh sách đã lọc sẵn
 export default function StatCard({ icon: Icon, tone = 'primary', label, value, hint, to }) {
   const content = (
     <>

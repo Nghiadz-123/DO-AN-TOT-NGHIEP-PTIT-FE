@@ -6,8 +6,6 @@ import useFavorites from '@/hooks/useFavorites'
 import { ROLES } from '@/utils/constants'
 import { getErrorMessage } from '@/utils/formatters'
 
-// Nút ♥ thêm / bỏ yêu thích một việc làm (type="job") hoặc công ty (type="company").
-// Khách được đưa tới trang đăng nhập; nhà tuyển dụng và admin không thấy nút.
 export default function FavoriteButton({ type, id, withLabel = false }) {
   const { user } = useAuth()
   const { isFavorite, toggle } = useFavorites()

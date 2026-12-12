@@ -19,7 +19,6 @@ import { formatDate, getErrorMessage, saveBlob } from '@/utils/formatters'
 const ORDERINGS = { newest: '-applied_at', oldest: 'applied_at' }
 const byAiScore = (a, b) => (b.aiReview?.score ?? -1) - (a.aiReview?.score ?? -1)
 
-// Ô chọn trạng thái: trạng thái hiện tại + các bước pipeline hợp lệ tiếp theo
 function StatusSelect({ application, onChange }) {
   const options = [application.status, ...application.allowedTransitions]
   return (
@@ -70,7 +69,7 @@ export default function ApplicantsPage() {
   const [minScore, setMinScore] = useState(0)
   const [onlyPotential, setOnlyPotential] = useState(false)
   const [actionError, setActionError] = useState('')
-  const [rejecting, setRejecting] = useState(null) // hồ sơ đang chờ nhập lý do từ chối
+  const [rejecting, setRejecting] = useState(null)
   const [reason, setReason] = useState('')
   const [invitingPotential, setInvitingPotential] = useState(false)
   const [exporting, setExporting] = useState(false)
@@ -82,7 +81,6 @@ export default function ApplicantsPage() {
     setSearchParams(next)
   }
 
-  // actions: nút bên phải tiêu đề (chỉ truyền khi đã tải xong danh sách tin)
   const header = (actions = null) => (
     <div className="page-header">
       <div>
@@ -148,7 +146,6 @@ export default function ApplicantsPage() {
     }
   }
 
-  // Từ chối cần hỏi lý do trước; các bước khác đổi ngay
   const changeStatus = (application, newStatus) => {
     if (newStatus === 'rejected') return setRejecting(application)
     updateStatus(application, newStatus)
@@ -166,7 +163,6 @@ export default function ApplicantsPage() {
     updateStatus(application, 'rejected', note)
   }
 
-  // ---- AI sàng lọc (chỉ có ở chế độ mock, giai đoạn sau nối với module AI của backend)
   const screened = list.filter((a) => a.aiReview)
   const potential = list.filter(
     (a) => a.aiReview?.recommendation === 'strong' && ['applied', 'screening'].includes(a.status),
@@ -215,7 +211,6 @@ export default function ApplicantsPage() {
     setParams({ jobId: '', status: '', q: '' })
   }
 
-  // Xuất mọi hồ sơ khớp bộ lọc đang chọn (mọi trang, cùng thứ tự sắp xếp) ra file Excel
   const exportExcel = async () => {
     setExporting(true)
     setActionError('')

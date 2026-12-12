@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getErrorMessage } from '@/utils/formatters'
 
-// Gọi API khi mount hoặc khi deps thay đổi; trả về { data, loading, error, reload, setData }
 export default function useFetch(fetcher, deps = []) {
   const [state, setState] = useState({ data: null, loading: true, error: null })
   const [version, setVersion] = useState(0)

@@ -5,9 +5,7 @@ const BASE = '/candidate/favorites'
 
 const pageQuery = ({ page, pageSize } = {}) => ({ params: cleanParams({ page, page_size: pageSize }) })
 
-// Việc làm và công ty yêu thích của ứng viên
 const favoriteApi = {
-  // { jobs: [id], companies: [id] } để đánh dấu nút yêu thích
   getIds: () => axiosClient.get(`${BASE}/ids/`),
 
   getJobs: async (params) => toPage(await axiosClient.get(`${BASE}/jobs/`, pageQuery(params)), toJob),

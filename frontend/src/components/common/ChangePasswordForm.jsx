@@ -5,7 +5,6 @@ import useAuth from '@/hooks/useAuth'
 import { getErrorMessage } from '@/utils/formatters'
 import { getPasswordError, NEW_PASSWORD_HINT } from '@/utils/passwordPolicy'
 
-// Đổi mật khẩu cho người dùng đang đăng nhập (dùng ở trang hồ sơ ứng viên và tài khoản NTD)
 export default function ChangePasswordForm() {
   const { user, changePassword } = useAuth()
   const empty = { currentPassword: '', newPassword: '', confirmPassword: '' }

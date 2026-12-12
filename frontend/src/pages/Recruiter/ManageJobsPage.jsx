@@ -33,7 +33,6 @@ const ACTION_ICONS = { publish: Play, pause: Pause, close: Archive }
 
 const actionLabel = (action, status) => JOB_ACTIONS[action].fromLabels?.[status] ?? JOB_ACTIONS[action].label
 
-// Hộp xác nhận cho thao tác làm tin ngừng nhận hồ sơ hoặc không hoàn tác được
 const CONFIRMS = {
   close: (job) => ({
     title: 'Đóng tin tuyển dụng?',
@@ -55,14 +54,13 @@ export default function ManageJobsPage() {
   const [search, setSearch] = useState(keyword)
   const [actionError, setActionError] = useState('')
   const [busyId, setBusyId] = useState(null)
-  const [confirming, setConfirming] = useState(null) // { job, action: 'close' | 'delete' }
+  const [confirming, setConfirming] = useState(null)
 
   const { data, loading, error, reload } = useFetch(
     () => jobApi.getMine({ status, keyword, page, pageSize: PAGE_SIZE }),
     [status, keyword, page],
   )
 
-  // Bộ lọc nằm trên URL để giữ nguyên khi quay lại trang
   const setParams = (changes) => {
     const next = new URLSearchParams(searchParams)
     Object.entries(changes).forEach(([key, value]) => (value ? next.set(key, value) : next.delete(key)))

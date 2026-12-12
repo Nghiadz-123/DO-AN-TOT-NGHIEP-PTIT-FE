@@ -11,7 +11,6 @@ import useFetch from '@/hooks/useFetch'
 import { APPLICATION_STATUS, FEATURES, JOB_STATUS } from '@/utils/constants'
 import { formatDate } from '@/utils/formatters'
 
-// Các vòng của hồ sơ theo thứ tự; từ chối / ứng viên rút là kết thúc nên tách riêng
 const STAGES = ['applied', 'screening', 'interview', 'offer', 'hired']
 const CLOSED_STAGES = ['rejected', 'withdrawn']
 const JOB_SUMMARY = ['draft', 'paused', 'closed', 'expired']

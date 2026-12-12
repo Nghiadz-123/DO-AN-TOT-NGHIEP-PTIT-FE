@@ -291,11 +291,10 @@ export default function ApplicantDetailPage() {
   const [busy, setBusy] = useState(false)
   const [screening, setScreening] = useState(false)
   const [actionError, setActionError] = useState('')
-  const [cvFile, setCvFile] = useState(null) // { blob, fileName, url, viewable }
+  const [cvFile, setCvFile] = useState(null)
   const [cvError, setCvError] = useState('')
   const appId = app?.id
 
-  // Tải sẵn file CV khi mở trang để NTD đọc ngay, không phải bấm "Xem CV"
   useEffect(() => {
     if (!appId) return
     let active = true

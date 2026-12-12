@@ -36,7 +36,6 @@ export default function FavoritesPage() {
 
   const { data, loading, error, reload } = useFetch(() => current.fetch({ page, pageSize: PAGE_SIZE }), [tab, page])
 
-  // Bỏ yêu thích ngay trên trang thì mục đó ẩn đi, không cần tải lại
   const items = data && (loaded ? data.results.filter((item) => isFavorite(current.type, item.id)) : data.results)
 
   return (

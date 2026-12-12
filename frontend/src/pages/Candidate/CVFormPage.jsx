@@ -11,7 +11,6 @@ import { CV_ACCEPT, CV_MAX_SIZE, CV_PARSE_STATUS } from '@/utils/constants'
 import { fileExtension, fileTitle, validateCvFile } from '@/utils/file'
 import { formatDate, formatFileSize, getErrorMessage } from '@/utils/formatters'
 
-// Chỉ cho chuyển hướng trong ứng dụng (tránh open redirect)
 const safeRedirect = (value) => (value?.startsWith('/') && !value.startsWith('//') ? value : '/cv')
 
 function FileCard({ name, size, note, action }) {
@@ -61,7 +60,6 @@ function ErrorAlert({ children }) {
   )
 }
 
-// Kết quả bóc tách văn bản của backend (không dùng AI): trạng thái, thông tin liên hệ, số từ
 function ParseInfo({ cv }) {
   const status = CV_PARSE_STATUS[cv.parseStatus]
   const contact = cv.parsed?.contact
@@ -97,7 +95,6 @@ function UploadForm() {
     if (invalid) return setFileError(invalid)
     setFileError('')
     setFile(picked)
-    // Gợi ý tên CV theo tên file nếu chưa nhập
     if (!title.trim()) setTitle(fileTitle(picked.name))
   }
 

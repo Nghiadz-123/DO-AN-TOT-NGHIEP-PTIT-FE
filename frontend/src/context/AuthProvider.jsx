@@ -17,7 +17,6 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [])
 
-  // Refresh token hết hạn (axiosClient phát sự kiện) -> đăng xuất
   useEffect(() => {
     const onExpired = () => setUser(null)
     window.addEventListener(SESSION_EXPIRED_EVENT, onExpired)
@@ -36,12 +35,11 @@ export function AuthProvider({ children }) {
 
   const logout = () => {
     const refresh = getRefreshToken()
-    if (refresh) authApi.logout(refresh).catch(() => {}) // thu hồi refresh token phía server, lỗi thì bỏ qua
+    if (refresh) authApi.logout(refresh).catch(() => {})
     clearTokens()
     setUser(null)
   }
 
-  // Đổi mật khẩu: server thu hồi mọi phiên cũ và trả token mới cho phiên hiện tại
   const changePassword = async (data) => {
     const tokens = await authApi.changePassword(data)
     setTokens(tokens.access, tokens.refresh)

@@ -4,7 +4,6 @@ import WorkspaceShell from '@/components/layout/WorkspaceShell'
 import useAuth from '@/hooks/useAuth'
 import { FEATURES } from '@/utils/constants'
 
-// Trang sửa tin (/recruiter/jobs/:id/edit) vẫn thuộc mục "Tin tuyển dụng"
 const isJobsPage = (pathname) => pathname === '/recruiter/jobs' || /^\/recruiter\/jobs\/[^/]+\/edit$/.test(pathname)
 
 const SECTIONS = [

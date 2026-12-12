@@ -1,6 +1,5 @@
 import { scoreLevel } from '@/utils/formatters'
 
-// Màu vòng / thanh dùng tông đậm (-text) để đạt tương phản ≥ 3:1 trên nền nhạt
 export default function ScoreCircle({ score, size = 96, showLabel = true }) {
   const level = scoreLevel(score)
   const stroke = size > 70 ? 8 : 5

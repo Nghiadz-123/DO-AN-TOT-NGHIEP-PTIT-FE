@@ -1,11 +1,7 @@
 export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api/v1'
 
-// Module AI (chấm điểm CV, gợi ý việc làm, sàng lọc hồ sơ) chưa có ở backend nên mặc định ẩn.
-// Bật bằng VITE_FEATURE_AI=true khi backend đã có các API AI.
 export const FEATURES = {
-  // AI cho ứng viên (backend apps/ai): chấm điểm CV, gợi ý sửa CV, gợi ý việc làm. Ẩn bằng VITE_FEATURE_AI=false
   candidateAi: import.meta.env.VITE_FEATURE_AI !== 'false',
-  // Backend chưa có nên luôn ẩn: AI sàng lọc / xếp hạng hồ sơ (nhà tuyển dụng), AI đánh giá nhanh CV khi ứng tuyển
   ai: false,
 }
 
@@ -24,7 +20,6 @@ export const ROLE_LABELS = {
 export const TOKEN_KEY = 'access_token'
 export const REFRESH_TOKEN_KEY = 'refresh_token'
 
-// Các bộ giá trị dưới đây khớp với enum của backend (apps/catalog/choices.py, jobs, applications)
 export const JOB_TYPES = [
   { value: 'full_time', label: 'Toàn thời gian' },
   { value: 'part_time', label: 'Bán thời gian' },
@@ -39,7 +34,6 @@ export const WORK_MODES = [
   { value: 'hybrid', label: 'Linh hoạt (hybrid)' },
 ]
 
-// Cấp bậc dùng chung cho mọi ngành nghề
 export const JOB_LEVELS = [
   { value: 'intern', label: 'Thực tập sinh' },
   { value: 'fresher', label: 'Mới tốt nghiệp' },
@@ -49,7 +43,6 @@ export const JOB_LEVELS = [
   { value: 'director', label: 'Giám đốc / Cấp cao' },
 ]
 
-// Lọc tin theo thời gian đăng (số ngày), khớp backend jobs/filters.py POSTED_WITHIN_CHOICES
 export const POSTED_WITHIN = [
   { value: '1', label: '24 giờ qua' },
   { value: '3', label: '3 ngày qua' },
@@ -66,7 +59,6 @@ export const JOB_STATUS = {
   expired: { label: 'Hết hạn', tone: 'danger' },
 }
 
-// Hành động đổi trạng thái tin: publish | pause | close (backend trả về allowed_actions)
 export const JOB_ACTIONS = {
   publish: { label: 'Đăng tin', fromLabels: { paused: 'Tiếp tục tuyển', closed: 'Mở lại' } },
   pause: { label: 'Tạm dừng' },
@@ -83,7 +75,6 @@ export const APPLICATION_STATUS = {
   withdrawn: { label: 'Ứng viên đã rút', tone: 'neutral' },
 }
 
-// Nhãn nút chuyển trạng thái hồ sơ
 export const TRANSITION_LABELS = {
   screening: 'Chuyển sàng lọc',
   interview: 'Mời phỏng vấn',
@@ -119,11 +110,9 @@ export const SUGGESTION_PRIORITY = {
   low: { label: 'Gợi ý thêm', tone: 'info' },
 }
 
-// Backend chỉ nhận PDF và DOCX (kiểm tra theo nội dung file, .doc cũ bị từ chối)
 export const CV_ACCEPT = '.pdf,.docx'
 export const CV_MAX_SIZE = 5 * 1024 * 1024
 
-// Trạng thái bóc tách văn bản CV (backend cvs.CVParseStatus)
 export const CV_PARSE_STATUS = {
   pending: { label: 'Chờ xử lý', tone: 'neutral' },
   processing: { label: 'Đang đọc CV', tone: 'info' },
@@ -137,7 +126,6 @@ export const GENDERS = [
   { value: 'other', label: 'Khác' },
 ]
 
-// Thư mời ứng tuyển (backend invitations.InvitationStatus)
 export const INVITATION_STATUS = {
   pending: { label: 'Chờ phản hồi', tone: 'warning' },
   accepted: { label: 'Đã ứng tuyển', tone: 'success' },

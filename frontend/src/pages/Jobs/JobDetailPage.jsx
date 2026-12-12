@@ -239,7 +239,6 @@ export default function JobDetailPage() {
         </aside>
       </div>
 
-      {/* Màn hẹp: nút ứng tuyển dính đáy để không phải cuộn ngược lên đầu trang */}
       {applyAction && (
         <div className="apply-bar">
           <div className="apply-bar-info">

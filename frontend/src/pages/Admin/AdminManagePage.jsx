@@ -14,7 +14,6 @@ import { formatDate, getErrorMessage, labelOf } from '@/utils/formatters'
 
 const toOptions = (map) => Object.entries(map).map(([value, meta]) => ({ value, label: meta.label ?? meta }))
 
-// filter: tham số lọc backend nhận (accounts/views.py: users lọc theo role, companies / jobs lọc theo status)
 const CONFIG = {
   users: {
     title: 'Người dùng',
@@ -45,7 +44,6 @@ const CONFIG = {
   },
 }
 
-// Thao tác theo từng dòng; confirm: thao tác làm mất quyền truy cập / ngừng hiển thị thì hỏi lại trước
 const actionsOf = (type, row) => {
   if (type === 'users') {
     if (row.role === ROLES.ADMIN) return []
@@ -161,7 +159,6 @@ function RowCells({ type, row }) {
   return (
     <>
       <td className="table-cell-main">
-        {/* Trang tin công khai chỉ mở được khi tin đang tuyển */}
         {row.status === 'published' ? (
           <Link to={`/jobs/${row.id}`} className="table-title">
             {row.title}
@@ -184,7 +181,6 @@ function RowCells({ type, row }) {
   )
 }
 
-// Ba route dùng chung trang này: key theo loại để chuyển mục là làm mới toàn bộ trạng thái (ô tìm kiếm, hộp xác nhận)
 export default function AdminManagePage({ type }) {
   return <ManageList key={type} type={type} />
 }
@@ -198,7 +194,7 @@ function ManageList({ type }) {
   const [search, setSearch] = useState(keyword)
   const [busyId, setBusyId] = useState('')
   const [actionError, setActionError] = useState('')
-  const [confirming, setConfirming] = useState(null) // { row, action }
+  const [confirming, setConfirming] = useState(null)
 
   const { data, loading, error, reload } = useFetch(
     () => config.fetch({ q: keyword, [param]: filter }),

@@ -55,7 +55,6 @@ const toForm = (job) => ({
   benefits: (job.benefits ?? []).join('\n'),
 })
 
-// Lỗi gắn với ô nhập: hiện ngay dưới ô và đưa con trỏ về đó
 const FIELD_INPUT = { salary: 'salaryMin', skills: 'skills' }
 
 function Required() {
@@ -100,7 +99,7 @@ function JobForm({ initial, job }) {
   const locations = useLocations()
   const industries = useIndustries()
   const [form, setForm] = useState(initial)
-  const [error, setError] = useState(null) // { text, field? }: field = 'salary' | 'skills'
+  const [error, setError] = useState(null)
   const [saving, setSaving] = useState(false)
   const alertRef = useRef(null)
 
@@ -146,7 +145,6 @@ function JobForm({ initial, job }) {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    // Nút submit chính: tạo mới -> đăng ngay; chỉnh sửa -> chỉ lưu
     submit(!job && e.nativeEvent.submitter?.value !== 'draft')
   }
 

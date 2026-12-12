@@ -4,8 +4,6 @@ import { X } from 'lucide-react'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
 
-// size="lg": hộp rộng; size="xl": gần toàn màn hình (xem CV)
-// Mở: focus vào hộp thoại, giữ Tab trong hộp, khóa cuộn trang; đóng (Esc / nền / nút X): trả focus về chỗ cũ
 export default function Modal({ open, title, onClose, children, footer, size }) {
   const titleId = useId()
   const dialogRef = useRef(null)

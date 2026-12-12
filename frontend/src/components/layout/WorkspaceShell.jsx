@@ -2,8 +2,6 @@ import { useEffect, useRef } from 'react'
 import { Link, Outlet, matchPath, useLocation, useNavigationType } from 'react-router-dom'
 import Header from '@/components/layout/Header'
 
-// Khung trang làm việc có thanh bên (nhà tuyển dụng, quản trị). Màn < 1024px: thanh bên thành một hàng cuộn ngang.
-// sections: [{ title, links: [{ to, label, icon, end, match }] }]; match(pathname) thay cho so khớp theo `to`
 export default function WorkspaceShell({ brand, sections, navLabel }) {
   const { pathname } = useLocation()
   const navigationType = useNavigationType()
@@ -12,12 +10,10 @@ export default function WorkspaceShell({ brand, sections, navLabel }) {
   const isActive = (link) =>
     link.match ? link.match(pathname) : Boolean(matchPath({ path: link.to, end: Boolean(link.end) }, pathname))
 
-  // Sang trang mới thì về đầu trang; bấm Quay lại (POP) thì để trình duyệt giữ vị trí cũ
   useEffect(() => {
     if (navigationType !== 'POP') window.scrollTo(0, 0)
   }, [pathname, navigationType])
 
-  // Hàng cuộn ngang trên màn hẹp: đưa mục đang mở vào giữa tầm nhìn
   useEffect(() => {
     const nav = navRef.current
     const active = nav?.querySelector('[aria-current="page"]')

@@ -20,10 +20,8 @@ export default function ApplyModal({ job, open, onClose, onApplied }) {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
 
-  // Mặc định chọn CV chính
   const selectedCvId = cvId || (cvs?.find((cv) => cv.isDefault) ?? cvs?.[0])?.id || ''
 
-  // AI đánh giá nhanh mức độ phù hợp của CV đang chọn với công việc (khi backend có module AI)
   useEffect(() => {
     if (!FEATURES.ai || !open || !selectedCvId) return
     let active = true

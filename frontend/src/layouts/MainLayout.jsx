@@ -7,7 +7,6 @@ export default function MainLayout() {
   const { pathname } = useLocation()
   const navigationType = useNavigationType()
 
-  // Sang trang mới thì về đầu trang; bấm Quay lại (POP) thì để trình duyệt giữ vị trí cũ
   useEffect(() => {
     if (navigationType !== 'POP') window.scrollTo(0, 0)
   }, [pathname, navigationType])

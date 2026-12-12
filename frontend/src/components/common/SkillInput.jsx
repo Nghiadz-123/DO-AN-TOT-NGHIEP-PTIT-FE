@@ -2,7 +2,6 @@ import { useEffect, useId, useState } from 'react'
 import { X } from 'lucide-react'
 import catalogApi from '@/api/catalogApi'
 
-// Nhập kỹ năng dạng tag (form đăng tin của nhà tuyển dụng). inputProps (id, aria-*) gắn vào ô nhập để nối với nhãn / lỗi
 export default function SkillInput({
   value,
   onChange,
@@ -13,7 +12,6 @@ export default function SkillInput({
   const [text, setText] = useState('')
   const [suggestions, setSuggestions] = useState([])
 
-  // Gợi ý từ danh mục kỹ năng chuẩn hóa (backend gom "ReactJS", "React.js" về "React")
   useEffect(() => {
     const keyword = text.trim()
     if (!keyword) return undefined

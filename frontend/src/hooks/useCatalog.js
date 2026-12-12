@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import catalogApi from '@/api/catalogApi'
 
-// Danh mục ít thay đổi: tải một lần, dùng chung cho mọi component
 const cache = {}
 
 function useCatalog(key, loader) {

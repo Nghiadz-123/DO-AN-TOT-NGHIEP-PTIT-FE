@@ -1,7 +1,5 @@
 import Modal from './Modal'
 
-// Hộp xác nhận thay cho window.confirm / window.prompt.
-// children: nội dung thêm (vd. ô nhập lý do); tone="danger" cho thao tác không hoàn tác được.
 export default function ConfirmDialog({
   open,
   title,

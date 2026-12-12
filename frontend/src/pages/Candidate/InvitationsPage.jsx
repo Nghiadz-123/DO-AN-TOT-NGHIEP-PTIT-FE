@@ -109,8 +109,8 @@ export default function InvitationsPage() {
   const { refresh: refreshInbox } = useInbox()
   const [openId, setOpenId] = useState(null)
   const [busyId, setBusyId] = useState(null)
-  const [applying, setApplying] = useState(null) // thư đang mở hộp nộp hồ sơ
-  const [declining, setDeclining] = useState(null) // thư đang chờ xác nhận từ chối
+  const [applying, setApplying] = useState(null)
+  const [declining, setDeclining] = useState(null)
   const [actionError, setActionError] = useState('')
   const [notice, setNotice] = useState('')
 
@@ -155,7 +155,6 @@ export default function InvitationsPage() {
     })
   }
 
-  // Nộp hồ sơ xong backend tự chuyển thư sang "Đã ứng tuyển": tải lại danh sách để thấy trạng thái mới
   const onApplied = () => {
     setNotice(`Đã nộp hồ sơ vào vị trí "${applying.job.title}". Theo dõi trạng thái ở trang Đơn ứng tuyển.`)
     setApplying(null)

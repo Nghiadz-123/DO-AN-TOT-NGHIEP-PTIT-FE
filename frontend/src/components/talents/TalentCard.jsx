@@ -2,9 +2,6 @@ import { Award, Briefcase, FileText, MapPin } from 'lucide-react'
 import { JOB_LEVELS } from '@/utils/constants'
 import { formatDate, formatFileSize, labelOf } from '@/utils/formatters'
 
-// Thẻ ứng viên dùng chung cho "Tìm ứng viên" và "Ứng viên phù hợp".
-// rank: thứ hạng (tùy chọn); aside: phần bên phải đầu thẻ (vd. vòng điểm); badges: nhãn dưới tên;
-// children: phần riêng của từng trang (điểm thành phần, kỹ năng); actions: nút ở chân thẻ
 export default function TalentCard({ talent, rank, aside, badges, children, actions, onViewCv }) {
   const { candidate, cv } = talent
 

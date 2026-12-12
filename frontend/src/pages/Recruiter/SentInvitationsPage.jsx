@@ -108,8 +108,8 @@ export default function SentInvitationsPage() {
   const [openId, setOpenId] = useState(null)
   const [busyId, setBusyId] = useState(null)
   const [actionError, setActionError] = useState('')
-  const [viewing, setViewing] = useState(null) // ứng viên đang xem CV
-  const [withdrawing, setWithdrawing] = useState(null) // thư đang chờ xác nhận thu hồi
+  const [viewing, setViewing] = useState(null)
+  const [withdrawing, setWithdrawing] = useState(null)
 
   const { data: jobsPage } = useFetch(() => jobApi.getMine({ pageSize: 100 }), [])
   const { data, loading, error, reload } = useFetch(

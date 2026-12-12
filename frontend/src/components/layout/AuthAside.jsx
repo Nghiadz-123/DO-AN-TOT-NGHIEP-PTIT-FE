@@ -1,7 +1,6 @@
 import { BriefcaseBusiness, ClipboardList, Search, Sparkles } from 'lucide-react'
 import { FEATURES } from '@/utils/constants'
 
-// Cột giới thiệu bên trái trang đăng nhập / đăng ký (ẩn ở màn hẹp)
 const BENEFITS = [
   { icon: Search, title: 'Việc làm đa ngành nghề', text: 'Bán lẻ, y tế, giáo dục, sản xuất, khách sạn và nhiều lĩnh vực khác.' },
   FEATURES.candidateAi && {

@@ -3,10 +3,6 @@ import { Link } from 'react-router-dom'
 
 const MENU_GAP = 8
 
-// Menu thả xuống dạng disclosure: nút có aria-expanded + danh sách liên kết / nút.
-// items: [{ label, icon, to } | { label, icon, onClick, danger, disabled } | { divider: true }]
-// Đóng khi chọn mục, bấm ra ngoài hoặc Esc (trả focus về nút mở).
-// fixed: định vị menu theo cửa sổ (menu trong bảng có thanh cuộn ngang sẽ không bị khung bảng cắt mất)
 export default function DropdownMenu({
   trigger,
   triggerClassName = 'btn btn-ghost btn-icon btn-sm',
@@ -39,7 +35,6 @@ export default function DropdownMenu({
     }
   }, [open])
 
-  // Menu cố định: nằm dưới nút, thiếu chỗ thì lật lên trên; đặt lại khi cuộn hoặc đổi cỡ cửa sổ
   useLayoutEffect(() => {
     if (!open || !fixed) return undefined
     const place = () => {

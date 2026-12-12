@@ -57,7 +57,6 @@ export default function JobListPage() {
     setSearchParams({})
   }
 
-  // Chip "đang lọc": tên hiển thị của từng giá trị lọc trên URL
   const nameOf = (list, id) => list.find((item) => String(item.id) === String(id))?.name ?? id
   const valueLabel = {
     keyword: (v) => `"${v}"`,

@@ -26,7 +26,6 @@ import useAuth from '@/hooks/useAuth'
 import useInbox from '@/hooks/useInbox'
 import { FEATURES, ROLES } from '@/utils/constants'
 
-// ai: chỉ hiện khi bật AI cho ứng viên (FEATURES.candidateAi); icon: dùng trong menu thu gọn
 const CANDIDATE_LINKS = [
   { to: '/jobs', label: 'Việc làm', icon: Briefcase },
   { to: '/companies', label: 'Công ty', icon: Building },
@@ -37,7 +36,6 @@ const CANDIDATE_LINKS = [
   { to: '/my-applications', label: 'Đơn ứng tuyển', icon: ClipboardList },
 ].filter((link) => !link.ai || FEATURES.candidateAi)
 
-// Lối tắt dạng icon ở header; badge: khóa số đếm trong useInbox().summary
 const CANDIDATE_SHORTCUTS = [
   { to: '/invitations', label: 'Thư mời', icon: Mail, badge: 'newInvitations', badgeLabel: 'thư mời chưa xem' },
   { to: '/favorites', label: 'Yêu thích', icon: Heart, desktopOnly: true },
@@ -55,7 +53,6 @@ const RECRUITER_LINKS = [
 
 const ADMIN_LINKS = [{ to: '/admin', label: 'Trang quản trị', icon: LayoutDashboard }]
 
-// Mục trong menu tài khoản theo vai trò (Đăng xuất luôn ở cuối, tách riêng)
 const ACCOUNT_LINKS = {
   [ROLES.CANDIDATE]: [{ to: '/profile', label: 'Hồ sơ cá nhân', icon: UserRound }],
   [ROLES.RECRUITER]: [
@@ -72,7 +69,6 @@ export default function Header() {
   const { pathname } = useLocation()
   const menuId = useId()
   const toggleRef = useRef(null)
-  // Menu thu gọn gắn với trang lúc mở: chuyển trang là tự đóng
   const [menuOpenAt, setMenuOpenAt] = useState(null)
   const menuOpen = menuOpenAt === pathname
 

@@ -5,7 +5,6 @@ import ScoreCircle, { ProgressBar } from '@/components/common/ScoreCircle'
 import { SUGGESTION_PRIORITY } from '@/utils/constants'
 import { formatDateTime, scoreLevel } from '@/utils/formatters'
 
-// Mức ưu tiên luôn có chữ + icon, không chỉ dựa vào màu viền
 const PRIORITY_ICONS = { danger: CircleAlert, warning: TriangleAlert, info: Info }
 
 function TextList({ items }) {
@@ -19,7 +18,6 @@ function TextList({ items }) {
   )
 }
 
-// AI chấm điểm CV: tổng điểm 0-100, điểm từng tiêu chí (trên điểm tối đa), điểm mạnh / điểm cần cải thiện
 export function CVScoreResult({ score }) {
   const level = scoreLevel(score.total)
   return (
@@ -65,7 +63,6 @@ export function CVScoreResult({ score }) {
   )
 }
 
-// AI gợi ý sửa CV, kèm tin tuyển dụng làm căn cứ cho từng gợi ý
 export function CVSuggestionList({ suggestions }) {
   const jobs = Object.fromEntries(suggestions.referenceJobs.map((job) => [job.id, job]))
 

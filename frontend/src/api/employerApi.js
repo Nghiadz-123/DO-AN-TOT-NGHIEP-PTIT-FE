@@ -1,7 +1,6 @@
 import { fromCompanyForm, toCompany, toRecruiterProfile } from './adapters'
 import axiosClient from './axiosClient'
 
-// Hồ sơ công ty và hồ sơ cá nhân của nhà tuyển dụng
 const employerApi = {
   getCompany: async () => toCompany(await axiosClient.get('/employer/company/')),
 

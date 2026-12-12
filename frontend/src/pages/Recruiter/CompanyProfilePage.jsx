@@ -42,7 +42,6 @@ function CompanyForm({ company, canEdit, onSaved }) {
   const [form, setForm] = useState(() => toForm(company))
   const [message, setMessage] = useState(null)
   const [saving, setSaving] = useState(false)
-  // Đã xác minh mà đổi tên / mã số thuế thì backend đưa công ty về chờ xác minh lại
   const reverifyHint = company.verificationStatus === 'verified' ? 'company-reverify-hint' : undefined
 
   const set = (field) => (e) => setForm({ ...form, [field]: e.target.value })

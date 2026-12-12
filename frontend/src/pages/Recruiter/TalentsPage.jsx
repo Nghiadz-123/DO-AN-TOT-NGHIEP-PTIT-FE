@@ -24,7 +24,6 @@ const SCORE_FILTERS = [
   { value: '85', label: 'Từ 85 điểm' },
 ]
 
-// Khớp trọng số backend talents/matching.py WEIGHTS
 const CRITERIA = [
   { key: 'skills', label: 'Kỹ năng', max: 60 },
   { key: 'experience', label: 'Kinh nghiệm', max: 20 },
@@ -32,7 +31,6 @@ const CRITERIA = [
   { key: 'location', label: 'Địa điểm', max: 10 },
 ]
 
-// Thư mời ứng tuyển tin đang xem: đã gửi thì hiện trạng thái; ứng viên đã nộp hồ sơ vào tin thì không cần mời
 function InviteAction({ talent, onInvite }) {
   if (talent.invitation) {
     return (
@@ -118,8 +116,8 @@ export default function TalentsPage() {
   const hideApplied = searchParams.get('hideApplied') === '1'
   const page = Number(searchParams.get('page') ?? 1)
   const [search, setSearch] = useState(keyword)
-  const [viewing, setViewing] = useState(null) // ứng viên đang xem CV
-  const [inviting, setInviting] = useState(null) // ứng viên đang mở hộp gửi thư mời
+  const [viewing, setViewing] = useState(null)
+  const [inviting, setInviting] = useState(null)
   const [notice, setNotice] = useState('')
 
   const { data: jobsPage, loading: loadingJobs, error: jobsError, reload: reloadJobs } = useFetch(
@@ -127,7 +125,6 @@ export default function TalentsPage() {
     [],
   )
   const jobs = jobsPage?.results ?? []
-  // Mặc định: tin đang tuyển mới nhất
   const jobId = searchParams.get('jobId') || (jobs.find((j) => j.status === 'published') ?? jobs[0])?.id || ''
   const job = jobs.find((j) => j.id === jobId)
 
@@ -147,7 +144,6 @@ export default function TalentsPage() {
   }
 
   const onSent = (invitation) => {
-    // Hộp gửi thư cho chọn tin khác: chỉ gắn vào thẻ khi thư thuộc tin đang xem
     if (invitation.job.id === jobId) {
       setData((current) => ({
         ...current,

@@ -12,7 +12,6 @@ import useFetch from '@/hooks/useFetch'
 import { APPLICATION_STATUS, FEATURES } from '@/utils/constants'
 import { formatDate, getErrorMessage } from '@/utils/formatters'
 
-// Các bước của một hồ sơ (bị từ chối / đã rút thì chỉ hiện nhãn trạng thái)
 const STEPS = ['applied', 'screening', 'interview', 'offer', 'hired']
 
 function StatusSteps({ status }) {
@@ -34,7 +33,6 @@ function StatusSteps({ status }) {
           </li>
         ))}
       </ol>
-      {/* Màn hẹp ẩn nhãn từng bước, chỉ ghi bước hiện tại */}
       <p className="status-steps-caption">
         Bước {current + 1}/{STEPS.length}: {APPLICATION_STATUS[status].label}
       </p>
@@ -47,7 +45,7 @@ export default function MyApplicationsPage() {
   const [status, setStatus] = useState('')
   const [busyId, setBusyId] = useState(null)
   const [actionError, setActionError] = useState('')
-  const [withdrawing, setWithdrawing] = useState(null) // đơn đang chờ xác nhận rút
+  const [withdrawing, setWithdrawing] = useState(null)
   const [reason, setReason] = useState('')
 
   if (loading) return <SkeletonCards count={3} className="application-list" label="Đang tải đơn ứng tuyển" />

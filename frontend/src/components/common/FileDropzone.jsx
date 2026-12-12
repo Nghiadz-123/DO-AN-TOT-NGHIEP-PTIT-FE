@@ -1,8 +1,6 @@
 import { useId, useState } from 'react'
 import { Upload } from 'lucide-react'
 
-// Vùng chọn file: là <label> bọc input file (ẩn bằng visually-hidden, không phải display:none)
-// nên bấm chuột, Tab + Enter / Space đều mở hộp chọn file; kéo thả là cách phụ.
 export default function FileDropzone({ accept, onFile, disabled, hint }) {
   const inputId = useId()
   const hintId = useId()

@@ -18,7 +18,6 @@ const authApi = {
 
   updateProfile: async ({ fullName, phone }) => toUser(await axiosClient.patch('/auth/me/', { full_name: fullName, phone })),
 
-  // Trả về token mới (mọi phiên cũ bị thu hồi)
   changePassword: ({ currentPassword, newPassword }) =>
     axiosClient.post('/auth/change-password/', { current_password: currentPassword, new_password: newPassword }),
 

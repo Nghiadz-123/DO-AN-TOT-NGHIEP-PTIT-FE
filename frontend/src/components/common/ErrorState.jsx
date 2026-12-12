@@ -1,6 +1,5 @@
 import { RefreshCw, TriangleAlert } from 'lucide-react'
 
-// Lỗi tải dữ liệu: nêu nguyên nhân + đường khắc phục (thử lại, hoặc hành động khác qua `action`)
 export default function ErrorState({ message, onRetry, title = 'Không tải được dữ liệu', action }) {
   return (
     <div className="empty-state" role="alert">

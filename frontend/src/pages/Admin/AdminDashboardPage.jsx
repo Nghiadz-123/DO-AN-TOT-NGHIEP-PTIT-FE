@@ -17,7 +17,6 @@ function UserStatusBadge({ active }) {
 }
 
 export default function AdminDashboardPage() {
-  // Ghi lại thời điểm tải để người xem biết số liệu mới tới đâu (trang không tự cập nhật)
   const { data, loading, error, reload } = useFetch(
     async () => ({ ...(await adminApi.getOverview()), fetchedAt: new Date() }),
     [],

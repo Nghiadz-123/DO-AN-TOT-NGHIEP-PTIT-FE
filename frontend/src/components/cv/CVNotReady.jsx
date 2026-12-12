@@ -1,6 +1,5 @@
 import { Hourglass, TriangleAlert } from 'lucide-react'
 
-// AI chỉ phân tích được CV hệ thống đã đọc được nội dung chữ (parseStatus = completed)
 export default function CVNotReady({ cv }) {
   if (cv.parseStatus === 'failed') {
     return (

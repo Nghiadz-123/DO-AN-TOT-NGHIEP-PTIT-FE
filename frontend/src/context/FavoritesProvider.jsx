@@ -4,7 +4,6 @@ import useAuth from '@/hooks/useAuth'
 import { ROLES } from '@/utils/constants'
 import { FavoritesContext } from './FavoritesContext'
 
-// type -> tập id trong state và API thêm / bỏ yêu thích
 const TYPES = {
   job: { key: 'jobs', add: favoriteApi.addJob, remove: favoriteApi.removeJob },
   company: { key: 'companies', add: favoriteApi.addCompany, remove: favoriteApi.removeCompany },
@@ -12,11 +11,9 @@ const TYPES = {
 
 const emptyState = (owner = null, failed = false) => ({ owner, failed, jobs: new Set(), companies: new Set() })
 
-// Id các việc làm / công ty ứng viên đã yêu thích, dùng chung cho mọi nút ♥ trên các trang
 export function FavoritesProvider({ children }) {
   const { user } = useAuth()
   const candidateId = user?.role === ROLES.CANDIDATE ? user.id : null
-  // owner: user sở hữu danh sách, để không hiện nhầm danh sách của tài khoản trước khi đổi tài khoản
   const [state, setState] = useState(emptyState)
 
   useEffect(() => {
@@ -29,7 +26,6 @@ export function FavoritesProvider({ children }) {
           active &&
           setState({ owner: candidateId, failed: false, jobs: new Set(data.jobs), companies: new Set(data.companies) }),
       )
-      // Không tải được: coi như chưa yêu thích gì, nút ♥ vẫn bấm được (thêm trùng backend vẫn trả 200)
       .catch(() => active && setState(emptyState(candidateId, true)))
     return () => {
       active = false
@@ -49,7 +45,6 @@ export function FavoritesProvider({ children }) {
     [],
   )
 
-  // Đổi giao diện ngay rồi mới gọi API; lỗi thì hoàn tác và ném lỗi cho nơi gọi hiển thị
   const toggle = useCallback(
     async (type, id) => {
       const { key, add, remove } = TYPES[type]

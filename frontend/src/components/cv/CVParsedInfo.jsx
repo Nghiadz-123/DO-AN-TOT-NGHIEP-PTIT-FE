@@ -1,6 +1,5 @@
 import { Link as LinkIcon } from 'lucide-react'
 
-// Hiển thị thông tin được AI bóc tách từ file CV
 export default function CVParsedInfo({ parsed, highlightSkills = [] }) {
   const highlight = new Set(highlightSkills)
   const skills = parsed.skills ?? []

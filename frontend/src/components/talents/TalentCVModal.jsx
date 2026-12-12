@@ -7,9 +7,8 @@ import { getErrorMessage, saveBlob } from '@/utils/formatters'
 
 const VIEWABLE_TYPES = ['application/pdf']
 
-// CV chính của ứng viên: PDF xem ngay trong trang, DOCX chỉ tải về. candidate = { id, fullName }
 export default function TalentCVModal({ candidate, onClose }) {
-  const [file, setFile] = useState(null) // { blob, fileName, url }
+  const [file, setFile] = useState(null)
   const [error, setError] = useState('')
 
   useEffect(() => {

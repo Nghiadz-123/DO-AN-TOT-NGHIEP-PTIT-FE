@@ -94,7 +94,6 @@ export default function HomePage() {
             icon: Send,
           }
 
-  // Số liệu thật từ dữ liệu đã tải (không gọi thêm API)
   const stats = [
     { label: 'việc làm đang tuyển', value: data?.count },
     { label: 'doanh nghiệp', value: companyData?.count },

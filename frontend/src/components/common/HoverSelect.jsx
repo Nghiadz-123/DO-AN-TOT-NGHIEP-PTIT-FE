@@ -1,10 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 
-// Ô chọn dạng dropdown: rê chuột vào là mở danh sách lựa chọn.
-// Bấm (điện thoại) hoặc Enter / Space (bàn phím) cũng mở; Esc, bấm ra ngoài hoặc rời chuột thì đóng.
-// options = [{ value, label }]; lựa chọn đầu tiên luôn là `placeholder` (bỏ lọc, value = '').
-// label (không bắt buộc): tên trường hiển thị phía trên, đọc kèm giá trị đang chọn.
 export default function HoverSelect({ placeholder, value, options, onChange, label }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
@@ -13,7 +9,6 @@ export default function HoverSelect({ placeholder, value, options, onChange, lab
   const triggerId = useId()
   const selected = options.find((o) => String(o.value) === String(value))
 
-  // Thiết bị cảm ứng không có sự kiện rời chuột: bấm ra ngoài thì đóng
   useEffect(() => {
     if (!open) return
     const close = (e) => !ref.current?.contains(e.target) && setOpen(false)

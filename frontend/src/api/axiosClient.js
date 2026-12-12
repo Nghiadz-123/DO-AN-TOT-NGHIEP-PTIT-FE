@@ -2,7 +2,6 @@ import axios from 'axios'
 import { API_URL } from '@/utils/constants'
 import { clearTokens, getRefreshToken, getToken, setTokens } from '@/utils/storage'
 
-// Phát khi phiên đăng nhập hết hạn hẳn (refresh token cũng hết hạn) để AuthProvider đăng xuất
 export const SESSION_EXPIRED_EVENT = 'auth:session-expired'
 
 const AUTH_ENDPOINTS = ['/auth/login/', '/auth/token/refresh/', '/auth/logout/', '/employer/register/', '/candidate/register/']
@@ -18,7 +17,6 @@ axiosClient.interceptors.request.use((config) => {
   return config
 })
 
-// Nhiều request cùng gặp 401 thì chỉ refresh một lần
 let refreshing = null
 
 async function refreshAccessToken() {
@@ -28,14 +26,12 @@ async function refreshAccessToken() {
 }
 
 axiosClient.interceptors.response.use(
-  // rawResponse: lấy cả headers (vd. tải file cần tên file trong Content-Disposition)
   (response) => (response.config.rawResponse ? response : response.data),
   async (error) => {
     const { config, response } = error
     const isAuthCall = AUTH_ENDPOINTS.some((path) => config?.url?.endsWith(path))
     if (response?.status !== 401 || isAuthCall) return Promise.reject(error)
 
-    // Access token hết hạn: lấy token mới bằng refresh token rồi gửi lại request (một lần)
     if (!config._retried && getRefreshToken()) {
       config._retried = true
       try {
@@ -45,7 +41,6 @@ axiosClient.interceptors.response.use(
         await refreshing
         return axiosClient(config)
       } catch {
-        // refresh token cũng hết hạn -> đăng xuất bên dưới
       }
     }
     clearTokens()
@@ -54,7 +49,6 @@ axiosClient.interceptors.response.use(
   },
 )
 
-// Tải file (blob) kèm tên file; lỗi JSON trả về dạng Blob được parse lại để hiển thị thông điệp
 export async function fetchFile(url, params) {
   try {
     const response = await axiosClient.get(url, { params, responseType: 'blob', rawResponse: true })
@@ -68,7 +62,6 @@ export async function fetchFile(url, params) {
       try {
         error.response.data = JSON.parse(await data.text())
       } catch {
-        // không phải JSON: giữ nguyên
       }
     }
     throw error

@@ -7,9 +7,6 @@ import ScoreCircle from '@/components/common/ScoreCircle'
 import { JOB_LEVELS, JOB_TYPES, WORK_MODES } from '@/utils/constants'
 import { formatDate, formatSalary, labelOf } from '@/utils/formatters'
 
-// match (không bắt buộc): { score, matchedSkills, reasons } khi thẻ nằm trong danh sách gợi ý việc làm;
-// children: nội dung thêm hiển thị trên phần chân thẻ (vd. kết quả AI đánh giá)
-// Cả thẻ bấm được nhờ liên kết tiêu đề phủ toàn thẻ (.card-link); nút / liên kết khác nằm lớp trên
 export default function JobCard({ job, match, children }) {
   const matched = new Set(match?.matchedSkills ?? [])
 
@@ -58,7 +55,6 @@ export default function JobCard({ job, match, children }) {
       </ul>
 
       <div className="job-card-badges">
-        {/* Danh sách công khai chỉ có tin đang tuyển; danh sách yêu thích có thể có tin đã đóng / hết hạn */}
         {job.status && job.status !== 'published' && <JobStatusBadge status={job.status} />}
         <Badge tone="info">{labelOf(JOB_TYPES, job.type)}</Badge>
         {job.workMode && job.workMode !== 'onsite' && <Badge tone="primary">{labelOf(WORK_MODES, job.workMode)}</Badge>}

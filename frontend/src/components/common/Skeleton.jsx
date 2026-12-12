@@ -1,4 +1,3 @@
-// Khung giữ chỗ khi tải danh sách lần đầu: giữ bố cục ổn định thay cho spinner
 export function SkeletonCards({ count = 6, className = 'grid grid-3', label = 'Đang tải danh sách' }) {
   return (
     <div className={className} role="status" aria-label={label}>
