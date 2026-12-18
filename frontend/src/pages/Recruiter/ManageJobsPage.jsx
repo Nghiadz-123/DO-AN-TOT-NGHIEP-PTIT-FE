@@ -10,7 +10,6 @@ import {
   Play,
   Plus,
   Search,
-  Target,
   Trash,
   TriangleAlert,
   Users,
@@ -108,7 +107,6 @@ export default function ManageJobsPage() {
       }))
     return [
       { label: 'Sửa tin', icon: Pencil, to: `/recruiter/jobs/${job.id}/edit` },
-      { label: 'Ứng viên phù hợp', icon: Target, to: `/recruiter/talents?jobId=${job.id}` },
       ...(job.status === 'draft' ? [] : [{ label: 'Xem tin công khai', icon: ExternalLink, to: `/jobs/${job.id}` }]),
       ...(statusItems.length ? [{ divider: true }, ...statusItems] : []),
       ...(job.allowedActions.includes('delete')

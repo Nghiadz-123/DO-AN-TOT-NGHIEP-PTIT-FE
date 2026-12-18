@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { CircleCheck, Save, Target, TriangleAlert, UserRound } from 'lucide-react'
 import candidateApi from '@/api/candidateApi'
 import ChangePasswordForm from '@/components/common/ChangePasswordForm'
@@ -209,10 +208,6 @@ function ProfileForm({ initial }) {
           />
           <span>Đang tìm việc</span>
         </label>
-        <p className="field-hint profile-public-hint">
-          Muốn nhà tuyển dụng tìm thấy bạn và gửi thư mời ứng tuyển? Bật công khai CV ở trang{' '}
-          <Link to="/cv">CV của tôi</Link>.
-        </p>
       </fieldset>
 
       <div className="form-footer">

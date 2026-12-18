@@ -1,13 +1,12 @@
-"""Ứng viên – Việc làm phù hợp, Ứng tuyển việc làm, Đơn ứng tuyển của tôi, Thư mời ứng tuyển, Yêu thích:
+"""Ứng viên – Việc làm phù hợp, Ứng tuyển việc làm, Đơn ứng tuyển của tôi, Yêu thích:
 TC nghiệp vụ riêng (KBKTCN sheet "Ứng viên", Candidate_256..429).
 
 Textbox/textarea/combobox, giao diện chung, phân quyền, trạng thái tải: tests/generic (sinh từ tài liệu).
 
 Dữ liệu: NTD dùng chung (shared_employer) tạo tin mới cho mỗi test cần ứng tuyển; ứng viên tạo qua API.
-Backend chưa bật API AI (gợi ý việc làm, chấm match_score) và API thư mời:
+Backend chưa bật API AI (gợi ý việc làm, chấm match_score):
   - Test giao diện Việc làm phù hợp dùng response giả lập (utils/ai_mock.py) để kiểm tra FE hiển thị đúng.
   - Test cần AI thật đánh dấu @pytest.mark.ai, tự skip khi backend chưa có API AI (fixture ai_available).
-  - Thư mời ứng tuyển: skip lỗi môi trường (backend không có /candidate/invitations/).
 """
 import re
 
@@ -17,7 +16,6 @@ from playwright.sync_api import Page, expect
 from pages.candidate_pages import FavoritesPage, JobDetailPage, MyApplicationsPage, RecommendedJobsPage
 from pages.components import ConfirmDialog
 from pages.login_page import LoginPage
-from specs.screens_candidate import INVITATIONS_MISSING
 from utils import ai_mock
 from utils.ats_api import CandidateActions
 
@@ -614,16 +612,6 @@ def test_candidate_381_rejected_no_internal_reason(applied, applicant, shared_em
     expect(page.get_by_text("XYZ")).to_have_count(0)
     detail = applicant.get(f"candidate/applications/{app['id']}/").text()
     assert "nội bộ XYZ" not in detail, "API trả lý do / ghi chú nội bộ của NTD cho ứng viên"
-
-
-# ================================================================ Thư mời ứng tuyển
-@pytest.mark.invitations
-@pytest.mark.parametrize("tc_id", [f"Candidate_{n}" for n in (393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403,
-                                                              404, 405, 406, 407, 408, 409, 410, 411)])
-def test_candidate_invitations(tc_id, record_testcase):
-    """Candidate_393..411 - Thư mời ứng tuyển (nhận, đọc, lọc, ứng tuyển, từ chối, thu hồi, badge chưa xem)."""
-    record_testcase(tc_id)
-    pytest.skip(f"MÔI TRƯỜNG: {INVITATIONS_MISSING}")
 
 
 # ================================================================ Yêu thích

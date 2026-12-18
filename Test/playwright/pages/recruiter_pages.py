@@ -344,12 +344,3 @@ class ApplicantNoteForm(ApplicantDetailPage):
 
     def fill_required(self, exclude: str = "") -> None:
         pass
-
-
-class TalentPoolPage(BasePage):
-    PATH = "/recruiter/talent-pool"
-    URL_PATTERN = re.compile(r"/recruiter/talent-pool")
-
-    def __init__(self, page: Page, settings):
-        super().__init__(page, settings)
-        self.heading = page.get_by_role("heading", name="Tìm ứng viên", level=1)

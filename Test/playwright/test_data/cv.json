@@ -17,7 +17,6 @@
     "list_loading": "Đang tải danh sách CV",
     "retry": "Thử lại",
     "default_badge": "CV chính",
-    "public_badge": "Đang công khai",
     "unused_label": "Chưa dùng để ứng tuyển",
     "is_default_label": "Đang là CV chính",
     "docx_preview_error": "Không hiển thị được file DOCX này. Hãy tải về để xem.",
@@ -26,9 +25,6 @@
     "delete_title": "Xóa CV?",
     "delete_confirm": "Xóa CV",
     "cancel": "Hủy",
-    "switch_label": "Công khai CV cho nhà tuyển dụng",
-    "switch_on": "Đang bật",
-    "switch_off": "Đang tắt",
 
     "upload_title": "Tải CV mới",
     "upload_hint": "PDF, DOCX · tối đa 5MB",

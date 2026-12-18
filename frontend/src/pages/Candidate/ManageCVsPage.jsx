@@ -16,7 +16,6 @@ import {
   X,
 } from 'lucide-react'
 import aiApi from '@/api/aiApi'
-import candidateApi from '@/api/candidateApi'
 import cvApi from '@/api/cvApi'
 import Badge from '@/components/common/Badge'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
@@ -67,14 +66,10 @@ export default function ManageCVsPage() {
   const [actionError, setActionError] = useState('')
   const [busyId, setBusyId] = useState(null)
   const [preview, setPreview] = useState(null)
-  const [savingPublic, setSavingPublic] = useState(false)
   const [deleting, setDeleting] = useState(null)
   const previewRef = useRef(null)
 
   const { data: cvs, loading, error, reload } = useFetch(() => cvApi.getMine(), [])
-  const { data: profile, setData: setProfile } = useFetch(() => candidateApi.getProfile(), [])
-  const isPublic = Boolean(profile?.isPublic)
-  const defaultCv = cvs?.find((cv) => cv.isDefault)
   const { data: analyses } = useFetch(
     () => (FEATURES.candidateAi ? aiApi.getAnalyses().catch(() => []) : Promise.resolve([])),
     [],
@@ -115,18 +110,6 @@ export default function ManageCVsPage() {
       await cvApi.setDefault(cv.id)
       reload()
     })
-
-  const togglePublic = async (value) => {
-    setSavingPublic(true)
-    setActionError('')
-    try {
-      setProfile(await candidateApi.setPublic(value))
-    } catch (err) {
-      setActionError(getErrorMessage(err))
-    } finally {
-      setSavingPublic(false)
-    }
-  }
 
   const confirmDelete = () => {
     const cv = deleting
@@ -172,30 +155,6 @@ export default function ManageCVsPage() {
       {loading && !cvs && <SkeletonCards count={2} className="cv-list" label="Đang tải danh sách CV" />}
       {error && <ErrorState message={error} onRetry={reload} />}
 
-      {profile && defaultCv && (
-        <section className="card public-cv-panel">
-          <div className="public-cv-text">
-            <h2 id="public-cv-title">Công khai CV cho nhà tuyển dụng</h2>
-            <p className="text-muted">
-              {isPublic
-                ? `Nhà tuyển dụng đang tìm thấy và xem được CV chính "${defaultCv.title}" của bạn, có thể gửi thư mời ứng tuyển. Muốn công khai CV khác, hãy đặt CV đó làm CV chính.`
-                : 'Bật để nhà tuyển dụng tìm thấy CV chính của bạn ở mục Tìm ứng viên và gửi thư mời ứng tuyển. Công ty bạn đã ứng tuyển luôn xem được hồ sơ bạn đã nộp.'}
-            </p>
-          </div>
-          <label className="switch">
-            <input
-              type="checkbox"
-              role="switch"
-              aria-labelledby="public-cv-title"
-              checked={isPublic}
-              disabled={savingPublic}
-              onChange={(e) => togglePublic(e.target.checked)}
-            />
-            <span className="switch-text">{isPublic ? 'Đang bật' : 'Đang tắt'}</span>
-          </label>
-        </section>
-      )}
-
       {cvs &&
         (cvs.length === 0 ? (
           <EmptyState
@@ -238,7 +197,6 @@ export default function ManageCVsPage() {
                           CV chính
                         </Badge>
                       )}
-                      {cv.isDefault && isPublic && <Badge tone="success">Đang công khai</Badge>}
                     </div>
                     <p className="cv-card-meta">
                       {cv.fileName} · <span className="nowrap">{formatFileSize(cv.fileSize)}</span> · Cập nhật{' '}

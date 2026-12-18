@@ -1,8 +1,7 @@
-"""Function test màn hình "CV của tôi" (/cv) – Candidate_17..19, 24, 27, 29..41.
+"""Function test màn hình "CV của tôi" (/cv) – Candidate_17..19, 24, 29, 30, 34..39, 41.
 
 Nguồn: KBKTCN_ATS_WEB_v1.0.xlsx, sheet "Ứng viên", mục "CV của tôi".
 Mỗi test làm thay đổi dữ liệu dùng tài khoản ứng viên MỚI (tạo qua API). Phía nhà tuyển dụng kiểm tra qua API:
-  employer/talents/{candidate_id}/cv/   -> CV chính của ứng viên công khai (404 khi không được xem)
   employer/applications/{id}/cv/        -> CV đã nộp trong đơn
 """
 import re
@@ -107,26 +106,6 @@ def test_candidate_24_confirm_delete(login_as, candidate_with_cvs, page: Page, s
     assert other["id"] not in {c["id"] for c in candidate_with_cvs.list_cvs()}
 
 
-# ---------------------------------------------------------------- công khai CV
-@pytest.mark.testcase("Candidate_27")
-def test_candidate_27_toggle_public(login_as, candidate_with_cvs, recruiter, page: Page, settings):
-    """Candidate_27 - Bật: CV chính được công khai, NTD xem được. Tắt: CV bị ẩn khỏi Tìm ứng viên của NTD."""
-    profile_id = candidate_with_cvs.profile()["id"]
-    default, _ = _default_and_other(candidate_with_cvs)
-    lst = _open_list(login_as, candidate_with_cvs, page, settings)
-
-    lst.toggle_public()
-    expect(lst.public_switch).to_be_checked()
-    expect(lst.public_switch_text).to_have_text(MSG["switch_on"])
-    status, file_name = recruiter.talent_cv(profile_id)
-    assert status == 200 and file_name == default["original_filename"], f"Bật công khai nhưng NTD nhận {status} {file_name}"
-
-    lst.toggle_public()
-    expect(lst.public_switch).not_to_be_checked()
-    expect(lst.public_switch_text).to_have_text(MSG["switch_off"])
-    assert recruiter.talent_cv(profile_id)[0] == 404, "Đã tắt công khai nhưng NTD vẫn xem được CV"
-
-
 # ---------------------------------------------------------------- nghiệp vụ
 @pytest.mark.testcase("Candidate_29")
 def test_candidate_29_first_cv_is_default(login_as, candidate, page: Page, settings):
@@ -155,52 +134,6 @@ def test_candidate_30_default_preselected_when_apply(login_as, candidate_with_cv
     dialog = _open_apply_popup(page, settings, recruiter_job_id)
 
     assert _checked_cv_title(dialog) == cv_b["title"], "CV chính mới không được chọn sẵn khi ứng tuyển"
-
-
-@pytest.mark.testcase("Candidate_31")
-def test_candidate_31_change_default_while_public(login_as, candidate_with_cvs, recruiter, page: Page, settings):
-    """Candidate_31 - Đang công khai với CV A, đặt CV B làm CV chính: NTD xem được CV B, không còn thấy CV A."""
-    cv_a, cv_b = _default_and_other(candidate_with_cvs)
-    candidate_with_cvs.set_public(True)
-    profile_id = candidate_with_cvs.profile()["id"]
-    assert recruiter.talent_cv(profile_id)[1] == cv_a["original_filename"]
-    lst = _open_list(login_as, candidate_with_cvs, page, settings)
-
-    lst.set_default(cv_b["title"])
-
-    expect(lst.card_badge(cv_b["title"], MSG["public_badge"])).to_be_visible()
-    status, file_name = recruiter.talent_cv(profile_id)
-    assert status == 200 and file_name == cv_b["original_filename"], f"NTD đang thấy: {status} {file_name}"
-
-
-@pytest.mark.testcase("Candidate_32")
-def test_candidate_32_enable_public(login_as, candidate_with_cvs, recruiter, page: Page, settings):
-    """Candidate_32 - Bật công khai: CV chính có nhãn "Đang công khai"; NTD tìm thấy ứng viên.
-
-    Phần "NTD tìm theo kỹ năng và gửi thư mời" kiểm tra ở bộ test Nhà tuyển dụng; ở đây xác nhận NTD
-    xem được CV chính qua API Tìm ứng viên.
-    """
-    default, other = _default_and_other(candidate_with_cvs)
-    lst = _open_list(login_as, candidate_with_cvs, page, settings)
-
-    lst.toggle_public()
-
-    expect(lst.card_badge(default["title"], MSG["public_badge"])).to_be_visible()
-    expect(lst.card_badge(other["title"], MSG["public_badge"])).to_have_count(0)
-    assert recruiter.talent_cv(candidate_with_cvs.profile()["id"])[0] == 200
-
-
-@pytest.mark.testcase("Candidate_33")
-def test_candidate_33_disable_public(login_as, candidate_with_cvs, recruiter, page: Page, settings):
-    """Candidate_33 - Tắt công khai: NTD không còn tìm thấy ứng viên."""
-    candidate_with_cvs.set_public(True)
-    lst = _open_list(login_as, candidate_with_cvs, page, settings)
-    expect(lst.public_switch).to_be_checked()
-
-    lst.toggle_public()
-
-    expect(lst.cv_list.locator(".badge").filter(has_text=MSG["public_badge"])).to_have_count(0)
-    assert recruiter.talent_cv(candidate_with_cvs.profile()["id"])[0] == 404
 
 
 @pytest.mark.testcase("Candidate_34")
@@ -296,21 +229,6 @@ def test_candidate_39_delete_default_cv(login_as, candidate_with_cvs, page: Page
     expect(lst.card(default["title"])).to_have_count(0)
     expect(lst.card_badge(other["title"], MSG["default_badge"])).to_be_visible()
     assert candidate_with_cvs.default_cv()["id"] == other["id"]
-
-
-@pytest.mark.testcase("Candidate_40")
-def test_candidate_40_delete_only_public_cv(login_as, candidate_factory, recruiter, page: Page, settings):
-    """Candidate_40 - Xóa CV duy nhất khi đang Công khai: danh sách trống, ứng viên không còn hiển thị với NTD."""
-    client = candidate_factory(["pdf"])
-    client.set_public(True)
-    profile_id = client.profile()["id"]
-    assert recruiter.talent_cv(profile_id)[0] == 200
-    lst = _open_list(login_as, client, page, settings)
-
-    lst.delete(client.cvs[0]["title"])
-
-    expect(lst.empty_title).to_be_visible()
-    assert recruiter.talent_cv(profile_id)[0] == 404, "Đã xóa CV duy nhất nhưng NTD vẫn xem được"
 
 
 @pytest.mark.testcase("Candidate_41")

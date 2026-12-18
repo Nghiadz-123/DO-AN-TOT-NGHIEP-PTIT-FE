@@ -1,4 +1,4 @@
-"""Đặc tả màn hình của Ứng viên ngoài CV: Hồ sơ cá nhân, Việc làm phù hợp, Ứng tuyển, Đơn ứng tuyển, Thư mời,
+"""Đặc tả màn hình của Ứng viên ngoài CV: Hồ sơ cá nhân, Việc làm phù hợp, Ứng tuyển, Đơn ứng tuyển,
 Yêu thích (KBKTCN sheet "Hồ sơ cá nhân" và "Ứng viên" Candidate_256..429)."""
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ SCREENS = [
             ("label", "Vị trí mong muốn"), ("label", "Nơi làm việc mong muốn"), ("label", "Hình thức"),
             ("label", "Chế độ làm việc"), ("label", "Cấp bậc hiện tại"), ("label", "Số năm kinh nghiệm"),
             ("label", "Lương tối thiểu (triệu)"), ("label", "Lương tối đa (triệu)"), ("switch", "Đang tìm việc"),
-            ("switch", "Cho phép nhà tuyển dụng tìm thấy hồ sơ"), ("button", "Lưu thay đổi"),
+            ("button", "Lưu thay đổi"),
             ("heading", "Đổi mật khẩu"), ("button", "Đổi mật khẩu"), ("button", "Xóa tài khoản"),
         ),
     ),
@@ -76,7 +76,6 @@ WIDGETS = [
     _profile_number("Textbox Số năm kinh nghiệm", "Số năm kinh nghiệm", "yearsOfExperience"),
     _profile_number("Textbox Lương tối thiểu (triệu)", "Lương tối thiểu (triệu)", "salaryMin"),
     _profile_number("Textbox Lương tối đa (triệu)", "Lương tối đa (triệu)", "salaryMax"),
-    Widget(PROFILE, "Text link CV của tôi", "label", locate=lambda po: po.cv_link, extra={"text": "CV của tôi"}),
     Widget(PROFILE, "Button Lưu thay đổi", "label", locate=lambda po: po.submit_button, extra={"text": "Lưu thay đổi"}),
     # ---------- Đổi mật khẩu
     Widget(CHANGE_PASSWORD, "Textbox Mật khẩu hiện tại", "password", label="Mật khẩu hiện tại", key="current", required=True,
@@ -92,14 +91,11 @@ WIDGETS = [
 
 # ================================================================ Ứng viên: Candidate_256..429
 from pages.candidate_pages import (  # noqa: E402
-    ApplyScreen, FavoritesPage, InvitationsPage, MyApplicationsPage, RecommendedJobsPage, WithdrawForm,
+    ApplyScreen, FavoritesPage, MyApplicationsPage, RecommendedJobsPage, WithdrawForm,
 )
 
-RECOMMENDED, APPLY, MY_APPS, WITHDRAW, INVITATIONS, FAVORITES = (
-    "recommended_jobs", "apply", "my_applications", "withdraw", "invitations", "favorites")
-
-INVITATIONS_MISSING = ("backend chưa có API thư mời ứng tuyển (/candidate/invitations/ trả 404 – "
-                       "BE/backend/apps/invitations chỉ còn migrations, config/api_urls.py không include)")
+RECOMMENDED, APPLY, MY_APPS, WITHDRAW, FAVORITES = (
+    "recommended_jobs", "apply", "my_applications", "withdraw", "favorites")
 
 SCREENS += [
     Screen(
@@ -121,10 +117,6 @@ SCREENS += [
     ),
     Screen(key=WITHDRAW, function="Đơn ứng tuyển của tôi", mark="my_applications", page=page_factory(WithdrawForm), cvs=("pdf",),
            groups_layout=(), groups_access=(), groups_loading=()),
-    Screen(
-        key=INVITATIONS, function="Thư mời ứng tuyển", mark="invitations", page=page_factory(InvitationsPage),
-        path="/invitations", heading="Thư mời ứng tuyển", env_missing=INVITATIONS_MISSING,
-    ),
     Screen(
         key=FAVORITES, function="Yêu thích", mark="favorites", page=page_factory(FavoritesPage),
         path="/favorites", heading="Yêu thích", wrong_role=(EMPLOYER, r"/recruiter/?$"),

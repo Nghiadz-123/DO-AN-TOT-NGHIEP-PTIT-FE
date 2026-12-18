@@ -422,14 +422,6 @@ svg.lucide {
   height: 1.25rem;
 }
 
-.header-icon-btn .count-badge {
-  position: absolute;
-  top: 0;
-  right: -2px;
-  margin: 0;
-  box-shadow: 0 0 0 2px var(--color-surface);
-}
-
 .user-menu-trigger {
   display: inline-flex;
   align-items: center;
@@ -547,10 +539,6 @@ svg.lucide {
 .mobile-nav-link.active > svg,
 .mobile-nav-link:hover > svg {
   color: inherit;
-}
-
-.mobile-nav-link .count-badge {
-  margin-left: auto;
 }
 
 .mobile-nav-danger {
@@ -1430,10 +1418,6 @@ a.stat-card:hover .stat-card-value {
   color: var(--color-primary);
 }
 
-.profile-public-hint {
-  margin: var(--space-3) 0 0;
-}
-
 .form-footer {
   display: flex;
   flex-wrap: wrap;
@@ -1976,22 +1960,6 @@ input[type='radio'] {
   background: var(--color-ai-soft);
   border-color: var(--color-ai-border);
   color: var(--color-ai-text);
-}
-
-.count-badge {
-  display: inline-grid;
-  place-items: center;
-  min-width: 1.25rem;
-  height: 1.25rem;
-  margin-left: 6px;
-  padding: 0 5px;
-  border-radius: var(--radius-full);
-  background: var(--color-danger);
-  color: var(--color-on-primary);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
 }
 
 .loading {
@@ -3645,23 +3613,6 @@ ul.tags {
   gap: var(--space-2);
 }
 
-.public-cv-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
-}
-
-.public-cv-text h2 {
-  margin: 0 0 var(--space-1);
-  font-size: var(--text-lg);
-}
-
-.public-cv-text p {
-  margin: 0;
-  font-size: var(--text-sm);
-}
-
 .switch-text {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
@@ -3774,11 +3725,6 @@ ul.tags {
 
   .cv-card-actions {
     margin-left: auto;
-  }
-
-  .public-cv-panel {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 
@@ -5645,116 +5591,6 @@ ul.tags {
   }
 }
 
-.talent-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.talent-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.talent-card-head {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-}
-
-.talent-card-info {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.talent-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2);
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
-.talent-rank {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-}
-
-.talent-headline {
-  margin: 0;
-  color: var(--color-primary-text);
-  font-weight: 500;
-}
-
-.talent-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-1);
-}
-
-.talent-breakdown {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2) var(--space-5);
-}
-
-.talent-skills {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.talent-skill-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.talent-skill-label {
-  min-width: 8.5rem;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: 500;
-}
-
-.talent-summary {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.talent-card-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-.talent-cv {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  min-width: 0;
-}
-
-.talent-actions {
-  justify-content: flex-end;
-  margin-left: auto;
-}
-
 .badge-link {
   transition: border-color var(--duration-fast);
 }
@@ -5763,105 +5599,6 @@ ul.tags {
   border-color: currentColor;
 }
 
-.invitation-sent-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.invitation-job {
-  margin: var(--space-1) 0 0;
-  color: var(--color-text-muted);
-}
-
-.invitation-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.invitation-item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
-.invitation-item:first-child {
-  padding-top: 0;
-}
-
-.invitation-item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.invitation-info {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.invitation-actions {
-  align-items: center;
-  justify-content: flex-end;
-}
-
-.invitation-message {
-  margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-primary-tint);
-}
-
-.invitation-message > p {
-  margin: 0;
-}
-
-details.invitation-message {
-  margin-top: 6px;
-}
-
-details.invitation-message summary {
-  color: var(--color-primary);
-  font-size: var(--text-sm);
-  cursor: pointer;
-}
-
-details.invitation-message p {
-  margin: 8px 0 0;
-}
-
-.invitation-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.invitation-card.invitation-unread {
-  border-left: 4px solid var(--color-primary);
-}
-
-.invitation-card-head {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-}
-
-.invitation-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.invitation-title h2,
 .application-title h2 {
   margin: 0;
   font-size: var(--text-base);
@@ -5869,28 +5606,14 @@ details.invitation-message p {
   line-height: var(--leading-snug);
 }
 
-.invitation-title h2 a,
 .application-title h2 a {
   color: var(--color-foreground);
 }
 
-.invitation-title h2 a:hover,
 .application-title h2 a:hover {
   color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.invitation-card .job-meta {
-  margin-top: var(--space-1);
-}
-
-.invitation-toggle svg {
-  transition: transform var(--duration-fast);
-}
-
-.invitation-toggle[aria-expanded='true'] svg {
-  transform: rotate(180deg);
 }
 
 .segmented-scroll {
@@ -6037,16 +5760,6 @@ details.invitation-message p {
 }
 
 @media (max-width: 768px) {
-  .talent-card-head {
-    flex-wrap: wrap;
-  }
-
-  .talent-breakdown {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .invitation-item,
-  .invitation-card-head,
   .application-head {
     flex-wrap: wrap;
   }

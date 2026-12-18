@@ -1,4 +1,4 @@
-"""UI test màn hình "CV của tôi" (/cv) – Candidate_1, 10..16, 20..23, 25, 26, 28.
+"""UI test màn hình "CV của tôi" (/cv) – Candidate_1, 10..16, 20..23.
 
 Nguồn: KBKTCN_ATS_WEB_v1.0.xlsx, sheet "Ứng viên", mục "CV của tôi".
 Dữ liệu: shared_candidate (2 CV: PDF là CV chính + DOCX) chỉ dùng cho test không làm thay đổi dữ liệu.
@@ -34,14 +34,13 @@ def _titles(client):
 @pytest.mark.smoke
 @pytest.mark.testcase("Candidate_1")
 def test_candidate_1_default_layout(cv_list: CVListPage, shared_candidate):
-    """Candidate_1 - Title "CV của tôi", mô tả, nút Tải CV mới / Tạo CV, switch Công khai, danh sách CV, header/footer."""
+    """Candidate_1 - Title "CV của tôi", mô tả, nút Tải CV mới / Tạo CV, danh sách CV, header/footer."""
     default_title, _ = _titles(shared_candidate)
 
     expect(cv_list.heading).to_have_text(MSG["list_title"])
     expect(cv_list.description).to_have_text(MSG["list_description"])
     expect(cv_list.upload_button).to_be_visible()
     expect(cv_list.create_button).to_be_visible()
-    expect(cv_list.public_switch).to_be_visible()
     expect(cv_list.cards).to_have_count(len(shared_candidate.cvs))
     # Mỗi CV: tên, ngày tải lên/cập nhật, nhãn, link điểm AI, menu thao tác
     for cv in shared_candidate.cvs:
@@ -207,37 +206,3 @@ def test_candidate_23_delete_popup_close(cv_list: CVListPage, shared_candidate, 
     expect(cv_list.dialog.root).to_be_hidden()
     expect(cv_list.card(other_title)).to_be_visible()
     assert len(shared_candidate.list_cvs()) == len(shared_candidate.cvs), "CV bị xóa dù đã đóng popup"
-
-
-# ---------------------------------------------------------------- switch Công khai CV
-@pytest.mark.testcase("Candidate_25")
-def test_candidate_25_public_switch_display(cv_list: CVListPage):
-    """Candidate_25 - Switch hiển thị, label đúng chính tả (so sánh hình ảnh với thiết kế: kiểm tra tay)."""
-    expect(cv_list.public_switch).to_be_visible()
-    expect(cv_list.public_switch).to_be_enabled()
-    expect(cv_list.page.locator("#public-cv-title")).to_have_text(MSG["switch_label"])
-
-
-@pytest.mark.testcase("Candidate_26")
-def test_candidate_26_public_switch_default(cv_list: CVListPage, shared_candidate):
-    """Candidate_26 - Giá trị mặc định đúng trạng thái đã lưu: "Đang bật" / "Đang tắt"."""
-    saved = bool(shared_candidate.profile()["is_public"])
-
-    if saved:
-        expect(cv_list.public_switch).to_be_checked()
-    else:
-        expect(cv_list.public_switch).not_to_be_checked()
-    expect(cv_list.public_switch_text).to_have_text(MSG["switch_on"] if saved else MSG["switch_off"])
-
-
-@pytest.mark.testcase("Candidate_28")
-def test_candidate_28_public_without_cv(login_as, candidate, page: Page, settings):
-    """Candidate_28 - Chưa có CV: không cho bật Công khai CV, yêu cầu tải CV."""
-    login_as(candidate)
-    lst = CVListPage(page, settings).open()
-    lst.wait_list_ready()
-
-    switch_usable = lst.public_switch.count() > 0 and lst.public_switch.is_enabled()
-    assert not switch_usable, "Chưa có CV nhưng vẫn bật được Công khai CV"
-    expect(lst.empty_state.get_by_role("link", name=re.compile("Tải CV"))).to_be_visible()
-    assert candidate.profile()["is_public"] is False

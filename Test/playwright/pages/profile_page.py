@@ -6,7 +6,7 @@ PasswordInput.jsx
   Form hồ sơ (form.card thứ 1): label[for] + input#fullName (required, maxLength 150), #phone (tel, maxLength 20),
     #dateOfBirth (date), select#gender, #headline (maxLength 255), #address, textarea#summary, #desiredPosition,
     select#locationId | #type | #workMode | #level, number #yearsOfExperience (0..50, step 0.5),
-    #salaryMin, #salaryMax (min 0, step 0.5), switch "Đang tìm việc", link "CV của tôi", button "Lưu thay đổi"
+    #salaryMin, #salaryMax (min 0, step 0.5), switch "Đang tìm việc", button "Lưu thay đổi"
     -> PATCH /candidate/profile/ ; thông báo .alert role=status "Đã lưu thông tin hồ sơ." | role=alert lỗi
   Form đổi mật khẩu (form.card có h2 "Đổi mật khẩu"): #currentPassword, #newPassword, #confirmPassword
     (nút "Hiện mật khẩu"/"Ẩn mật khẩu"), button "Đổi mật khẩu" -> POST /auth/change-password/
@@ -45,7 +45,6 @@ class ProfilePage(FormPage):
         self.submit_button = self.form_root.get_by_role("button", name=re.compile("Lưu thay đổi|Đang lưu"))
         self.success = self.form_root.get_by_role("status").filter(has_text="Đã lưu thông tin hồ sơ.")
         self.open_to_work = self.form_root.get_by_role("switch", name="Đang tìm việc")
-        self.cv_link = self.form_root.get_by_role("link", name="CV của tôi")
         self.password = ChangePasswordSection(page)
 
     def open(self, **_):

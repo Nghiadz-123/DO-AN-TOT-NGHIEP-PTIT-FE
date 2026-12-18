@@ -6,7 +6,6 @@ import RegisterPage from '@/pages/Auth/RegisterPage'
 import CVAnalysisPage from '@/pages/Candidate/CVAnalysisPage'
 import CVFormPage from '@/pages/Candidate/CVFormPage'
 import FavoritesPage from '@/pages/Candidate/FavoritesPage'
-import InvitationsPage from '@/pages/Candidate/InvitationsPage'
 import ManageCVsPage from '@/pages/Candidate/ManageCVsPage'
 import MyApplicationsPage from '@/pages/Candidate/MyApplicationsPage'
 import ProfilePage from '@/pages/Candidate/ProfilePage'
@@ -28,9 +27,6 @@ import AdminManagePage from '@/pages/Admin/AdminManagePage'
 import CVBuilderPage from '@/pages/Candidate/CVBuilderPage'
 import JobFormPage from '@/pages/Recruiter/JobFormPage'
 import ManageJobsPage from '@/pages/Recruiter/ManageJobsPage'
-import SentInvitationsPage from '@/pages/Recruiter/SentInvitationsPage'
-import TalentPoolPage from '@/pages/Recruiter/TalentPoolPage'
-import TalentsPage from '@/pages/Recruiter/TalentsPage'
 import { FEATURES, ROLES } from '@/utils/constants'
 import ProtectedRoute from './ProtectedRoute'
 
@@ -54,7 +50,6 @@ export default function AppRoutes() {
           {FEATURES.candidateAi && <Route path="/recommended-jobs" element={<RecommendedJobsPage />} />}
           <Route path="/create-cv" element={<CVBuilderPage />} />
           <Route path="/my-applications" element={<MyApplicationsPage />} />
-          <Route path="/invitations" element={<InvitationsPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
         </Route>
 
@@ -78,9 +73,6 @@ export default function AppRoutes() {
           <Route path="jobs/:id/edit" element={<JobFormPage />} />
           <Route path="applicants" element={<ApplicantsPage />} />
           <Route path="applicants/:id" element={<ApplicantDetailPage />} />
-          <Route path="talent-pool" element={<TalentPoolPage />} />
-          <Route path="talents" element={<TalentsPage />} />
-          <Route path="invitations" element={<SentInvitationsPage />} />
           <Route path="company" element={<CompanyProfilePage />} />
           <Route path="account" element={<AccountPage />} />
         </Route>

@@ -5,8 +5,7 @@ tests/generic (sinh từ tài liệu theo mẫu).
 
 Dữ liệu: mỗi test làm thay đổi dữ liệu dùng NTD mới (đăng ký qua API: tài khoản + công ty riêng); ứng viên nộp
 đơn là `shared_applicant` (1 CV, dùng chung vì backend giới hạn 30 lượt tải CV/giờ).
-Tính năng AI sàng lọc (FEATURES.ai = false ở FE, backend chưa có API) và Tìm ứng viên / Thư mời (backend 404)
-được đánh dấu tương ứng: test AI -> kiểm tra thành phần giao diện theo tài liệu; Thư mời -> skip lỗi môi trường.
+Tính năng AI sàng lọc (FEATURES.ai = false ở FE, backend chưa có API): test AI kiểm tra thành phần giao diện theo tài liệu.
 """
 import re
 from datetime import date, timedelta
@@ -20,7 +19,6 @@ from pages.recruiter_pages import (
     ApplicantDetailPage, ApplicantsPage, CompanyProfileForm, JobFormPage, ManageJobsPage, RecruiterAccountForm,
     RecruiterDashboard,
 )
-from specs.screens_recruiter import TALENTS_MISSING
 from utils.ats_api import CandidateActions, results
 from utils.cv_files import CvFile
 from utils.feature import require
@@ -399,10 +397,10 @@ def test_recruiter_250_table_data(jobs_of, shared_applicant):
 
 @pytest.mark.testcase("Recruiter_251")
 def test_recruiter_251_actions_menu(jobs_of):
-    """Recruiter_251 - Menu thao tác theo trạng thái: Sửa tin, Ứng viên phù hợp, Xem tin công khai, Tạm dừng, Đóng tin, Xóa tin."""
+    """Recruiter_251 - Menu thao tác theo trạng thái: Sửa tin, Xem tin công khai, Tạm dừng, Đóng tin, Xóa tin."""
     po, jobs = jobs_of({})
     menu = po.actions_menu(jobs[0]["title"])
-    for label in ("Sửa tin", "Ứng viên phù hợp", "Xem tin công khai", "Tạm dừng", "Đóng tin", "Xóa tin"):
+    for label in ("Sửa tin", "Xem tin công khai", "Tạm dừng", "Đóng tin", "Xóa tin"):
         expect(menu.get_by_text(label, exact=True), f"Thiếu thao tác {label}").to_be_visible()
 
 
@@ -1012,15 +1010,6 @@ def test_recruiter_631_no_cover_letter(detail):
     """Recruiter_631 - Đơn không có thư giới thiệu: "Ứng viên không gửi thư giới thiệu."."""
     po, *_ = detail(cover_letter="")
     expect(po.page.get_by_text("Ứng viên không gửi thư giới thiệu.")).to_be_visible()
-
-
-# ================================================================ Tìm ứng viên & Thư mời
-@pytest.mark.parametrize("tc_id", [f"Recruiter_{n}" for n in (*range(672, 681), *range(684, 695))])
-def test_recruiter_talents_invitations(tc_id, record_testcase):
-    """Recruiter_672..680, 684..694 - Tìm ứng viên, Ứng viên phù hợp với tin, Thư mời đã gửi, Thu hồi thư mời
-    (giao diện chung / textbox / combobox của màn hình này: tests/generic, cũng skip cùng lý do)."""
-    record_testcase(tc_id)
-    pytest.skip(f"MÔI TRƯỜNG: {TALENTS_MISSING}")
 
 
 # ================================================================ Tài khoản NTD

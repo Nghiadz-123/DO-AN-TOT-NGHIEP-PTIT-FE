@@ -1,15 +1,14 @@
 """Gọi API backend để tạo / đọc tiền điều kiện cho test CV (không thao tác UI).
 
-Endpoint (BE/backend/apps/cvs, candidates, applications, talents):
+Endpoint (BE/backend/apps/cvs, candidates, applications):
   candidate/cvs/                     GET danh sách | POST tải lên (multipart: file, title, is_default)
   candidate/cvs/{id}/                GET chi tiết | PATCH {title} | DELETE
   candidate/cvs/{id}/set-default/    POST
   candidate/cvs/{id}/file/           GET file (?download=1)
   candidate/cv-builder/              GET {content} | PUT {content}
-  candidate/profile/                 GET | PATCH {is_public}
+  candidate/profile/                 GET
   candidate/applications/            POST {job_id, cv_id}
   employer/jobs/                     GET tin của công ty (NTD)
-  employer/talents/{candidate_id}/cv/  GET CV chính của ứng viên công khai (NTD); 404 nếu không được xem
   employer/applications/{id}/cv/     GET CV đã nộp trong đơn (NTD)
 """
 from __future__ import annotations
@@ -153,9 +152,6 @@ class CandidateClient(ApiClient):
     def profile(self) -> dict:
         return self.json_ok(self.get("candidate/profile/"), "Lấy hồ sơ ứng viên")
 
-    def set_public(self, value: bool) -> dict:
-        return self.json_ok(self.patch("candidate/profile/", data={"is_public": value}), "Bật/tắt công khai CV")
-
     # ---------- Tạo CV (CV builder) ----------
     def builder_content(self) -> dict | None:
         return self.json_ok(self.get("candidate/cv-builder/"), "Lấy CV tự tạo").get("content")
@@ -178,11 +174,6 @@ class RecruiterClient(ApiClient):
         jobs = data["results"] if isinstance(data, dict) else data
         open_jobs = [j for j in jobs if j.get("status") == "published"]
         return open_jobs[0]["id"] if open_jobs else None
-
-    def talent_cv(self, candidate_id: str) -> tuple[int, str]:
-        """(status, tên file) CV chính của ứng viên mà NTD xem được ở Tìm ứng viên."""
-        resp = self.get(f"employer/talents/{candidate_id}/cv/")
-        return resp.status, _filename(resp) if resp.ok else ""
 
     def application_cv(self, application_id: str) -> tuple[int, str]:
         resp = self.get(f"employer/applications/{application_id}/cv/")

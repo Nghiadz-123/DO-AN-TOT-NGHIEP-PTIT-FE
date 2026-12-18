@@ -12,7 +12,6 @@ import {
   Heart,
   LayoutDashboard,
   LogOut,
-  Mail,
   Menu,
   Settings,
   Sparkles,
@@ -20,10 +19,8 @@ import {
   UserRound,
   X,
 } from 'lucide-react'
-import CountBadge from '@/components/common/CountBadge'
 import DropdownMenu from '@/components/common/DropdownMenu'
 import useAuth from '@/hooks/useAuth'
-import useInbox from '@/hooks/useInbox'
 import { FEATURES, ROLES } from '@/utils/constants'
 
 const CANDIDATE_LINKS = [
@@ -37,7 +34,6 @@ const CANDIDATE_LINKS = [
 ].filter((link) => !link.ai || FEATURES.candidateAi)
 
 const CANDIDATE_SHORTCUTS = [
-  { to: '/invitations', label: 'Thư mời', icon: Mail, badge: 'newInvitations', badgeLabel: 'thư mời chưa xem' },
   { to: '/favorites', label: 'Yêu thích', icon: Heart, desktopOnly: true },
 ]
 
@@ -64,7 +60,6 @@ const ACCOUNT_LINKS = {
 
 export default function Header() {
   const { user, logout } = useAuth()
-  const { summary } = useInbox()
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const menuId = useId()
@@ -95,11 +90,6 @@ export default function Header() {
     navigate('/')
   }
 
-  const shortcutLabel = (item) => {
-    const count = item.badge ? summary[item.badge] : 0
-    return count ? `${item.label} (${count} ${item.badgeLabel})` : item.label
-  }
-
   return (
     <header className={`header ${links.length > 4 ? 'header-wide' : ''}`}>
       <div className="header-inner">
@@ -127,11 +117,10 @@ export default function Header() {
               key={s.to}
               to={s.to}
               className={`header-icon-btn ${s.desktopOnly ? 'header-desktop-only' : ''}`}
-              aria-label={shortcutLabel(s)}
+              aria-label={s.label}
               title={s.label}
             >
               <s.icon />
-              {s.badge && <CountBadge count={summary[s.badge]} label={s.badgeLabel} />}
             </NavLink>
           ))}
 
@@ -189,7 +178,6 @@ export default function Header() {
             <NavLink key={l.to} to={l.to} className="mobile-nav-link">
               <l.icon />
               {l.label}
-              {l.badge && <CountBadge count={summary[l.badge]} label={l.badgeLabel} />}
             </NavLink>
           ))}
           {user ? (

@@ -5,19 +5,16 @@ from pages.form_base import page_factory
 from pages.profile_page import ChangePasswordSection
 from pages.recruiter_pages import (
     ApplicantDetailPage, ApplicantNoteForm, ApplicantsPage, CompanyProfileForm, JobFormPage, ManageJobsPage,
-    RecruiterAccountForm, RecruiterDashboard, TalentPoolPage,
+    RecruiterAccountForm, RecruiterDashboard,
 )
 from specs.model import CANDIDATE, EMPLOYER, Screen, Widget
 from utils.ats_api import results
 from utils.feature import require
 from utils.constants_fe import JOB_LEVELS, JOB_TYPES, WORK_MODES
 
-DASHBOARD, COMPANY, MANAGE_JOBS, JOB_FORM, APPLICANTS, APPLICANT_DETAIL, APPLICANT_NOTE, TALENTS, ACCOUNT = (
+DASHBOARD, COMPANY, MANAGE_JOBS, JOB_FORM, APPLICANTS, APPLICANT_DETAIL, APPLICANT_NOTE, ACCOUNT = (
     "rec_dashboard", "rec_company", "rec_jobs", "rec_job_form", "rec_applicants", "rec_applicant_detail",
-    "rec_applicant_note", "rec_talents", "rec_account")
-
-TALENTS_MISSING = ("backend chưa có API Tìm ứng viên / Thư mời (/employer/talents/ và /employer/invitations/ trả 404 – "
-                   "apps/talents/urls.py chỉ có suggested-candidates và talents/<id>/cv, apps/invitations không còn mã nguồn)")
+    "rec_applicant_note", "rec_account")
 
 CANDIDATE_LANDING = (CANDIDATE, r"/?$")
 COMPANY_SIZES = ["1 - 10 nhân viên", "11 - 50 nhân viên", "51 - 200 nhân viên", "201 - 500 nhân viên",
@@ -108,8 +105,6 @@ SCREENS = [
                          ("text", "Báo cáo AI"))),
     Screen(key=APPLICANT_NOTE, function="Chi tiết hồ sơ ứng viên", mark="recruiter", page=page_factory(ApplicantNoteForm),
            role=EMPLOYER, prepare=_new_application, groups_layout=(), groups_access=(), groups_loading=()),
-    Screen(key=TALENTS, function="Tìm ứng viên & Thư mời", mark="recruiter", page=page_factory(TalentPoolPage),
-           role=EMPLOYER, path="/recruiter/talent-pool", heading="Tìm ứng viên", env_missing=TALENTS_MISSING),
     Screen(key=ACCOUNT, function="Tài khoản nhà tuyển dụng", mark="recruiter", page=page_factory(RecruiterAccountForm),
            role=EMPLOYER, path="/recruiter/account", heading="Tài khoản", fresh=False,
            layout_items=(("label", "Họ và tên"), ("label", "Email đăng nhập"), ("label", "Số điện thoại"),
@@ -184,11 +179,6 @@ WIDGETS = [
     # ---------- Chi tiết hồ sơ: ghi chú nội bộ (popup chuyển trạng thái)
     _w(APPLICANT_NOTE, "Textarea Ghi chú nội bộ", "textarea", "Ghi chú nội bộ", "note",
        locate=lambda po: po.form_root.get_by_label("Ghi chú nội bộ")),
-    # ---------- Tìm ứng viên & Thư mời (backend chưa có API -> Screen.env_missing: test skip lỗi môi trường)
-    _w(TALENTS, "Textbox Tìm ứng viên", "search", "Tìm ứng viên"),
-    _w(TALENTS, "Combobox Địa điểm", "select", "Địa điểm"),
-    _w(TALENTS, "Combobox Cấp bậc", "select", "Cấp bậc"),
-    _w(TALENTS, "Popup xác nhận Thu hồi thư mời", "popup"),
     # ---------- Ứng viên: nút AI
     _w(APPLICANTS, "Button Sàng lọc bằng AI", "label",
        locate=lambda po: require(po.page.get_by_role("button", name="Sàng lọc bằng AI"),

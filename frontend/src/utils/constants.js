@@ -126,12 +126,6 @@ export const GENDERS = [
   { value: 'other', label: 'Khác' },
 ]
 
-export const INVITATION_STATUS = {
-  pending: { label: 'Chờ phản hồi', tone: 'warning' },
-  accepted: { label: 'Đã ứng tuyển', tone: 'success' },
-  declined: { label: 'Đã từ chối', tone: 'neutral' },
-}
-
 export const LOGO_ACCEPT = '.jpg,.jpeg,.png,.webp'
 export const LOGO_MAX_SIZE = 2 * 1024 * 1024
 

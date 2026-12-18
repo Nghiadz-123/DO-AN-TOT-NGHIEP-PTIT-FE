@@ -55,13 +55,12 @@ def test_home_7_header_guest(home: HomeSearch):
 @pytest.mark.testcase("Home_8")
 def test_home_8_header_candidate(login_role, page: Page, settings):
     """Home_8 - Ứng viên: menu Việc làm, Công ty, Việc làm phù hợp, CV của tôi, Tạo CV, Chấm điểm CV, Đơn ứng tuyển,
-    Thư mời (kèm số chưa xem), Yêu thích; avatar tài khoản."""
+    Yêu thích; avatar tài khoản."""
     login_role("candidate")
     home = HomeSearch(page, settings).open()
     h = home.header
     for label in ("Việc làm", "Công ty", "Việc làm phù hợp", "CV của tôi", "Tạo CV", "Chấm điểm CV", "Đơn ứng tuyển"):
         expect(h.root.get_by_role("link", name=re.compile(rf"^{label}")).first, f"Thiếu menu {label}").to_be_visible()
-    expect(h.shortcut("Thư mời")).to_be_visible()
     expect(h.shortcut("Yêu thích")).to_be_visible()
     expect(h.account.locator(".avatar")).to_be_visible()
 

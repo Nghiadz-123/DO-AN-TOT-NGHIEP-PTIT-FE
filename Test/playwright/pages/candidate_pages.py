@@ -1,5 +1,5 @@
 """Page Object các màn hình Ứng viên ngoài CV: Việc làm phù hợp, Chi tiết tin + popup Ứng tuyển, Đơn ứng tuyển,
-Thư mời ứng tuyển, Yêu thích.
+Yêu thích.
 
 Nguồn DOM (FE/frontend/src):
   pages/Candidate/RecommendedJobsPage.jsx  h1 "Việc làm phù hợp với bạn"; select#reco-cv (label "Dựa trên CV");
@@ -12,7 +12,6 @@ Nguồn DOM (FE/frontend/src):
       -> POST /candidate/applications/
   pages/Candidate/MyApplicationsPage.jsx  h1 "Đơn ứng tuyển của tôi"; group "Lọc theo trạng thái"; li.application-card;
       nút "Rút hồ sơ" -> ConfirmDialog "Rút hồ sơ ứng tuyển?" + textarea#withdraw-reason "Lý do (không bắt buộc)"
-  pages/Candidate/InvitationsPage.jsx  h1 "Thư mời ứng tuyển"; group "Lọc thư mời"; article.invitation-card
   pages/Candidate/FavoritesPage.jsx  h1 "Yêu thích"; group "Loại mục yêu thích": Việc làm | Công ty
   components/common/Pagination.jsx  nav "Phân trang": "Trang trước", "Trang N", "Trang sau"
 """
@@ -250,25 +249,6 @@ def _applied_job(env) -> dict:
     env.client.apply(job["id"], cv["id"] if cv else None)
     env.data["job"] = job
     return job
-
-
-# ---------------------------------------------------------------- Thư mời ứng tuyển
-class InvitationsPage(BasePage):
-    PATH = "/invitations"
-    URL_PATTERN = re.compile(r"/invitations")
-
-    def __init__(self, page: Page, settings):
-        super().__init__(page, settings)
-        self.heading = page.get_by_role("heading", name="Thư mời ứng tuyển", level=1)
-        self.tabs = page.get_by_role("group", name="Lọc thư mời")
-        self.cards = page.locator("article.invitation-card")
-        self.empty = page.locator(".empty-state")
-        self.dialog = ConfirmDialog(page)
-
-    def expect_loaded(self) -> None:
-        super().expect_loaded()
-        expect(self.heading).to_be_visible()
-        expect(self.page.get_by_role("status", name="Đang tải thư mời")).to_have_count(0)
 
 
 # ---------------------------------------------------------------- Yêu thích

@@ -52,7 +52,6 @@ export const toCandidateProfile = (dto) => ({
   type: dto.desired_job_type ?? '',
   workMode: dto.desired_work_mode ?? '',
   isOpenToWork: Boolean(dto.is_open_to_work),
-  isPublic: Boolean(dto.is_public),
 })
 
 export const fromCandidateProfileForm = (form) => ({
@@ -359,72 +358,3 @@ export const toMyApplication = (dto) => ({
   })),
 })
 
-const toTalentCandidate = (dto) => ({
-  id: dto.id,
-  fullName: dto.full_name,
-  headline: dto.headline ?? '',
-  summary: dto.summary ?? '',
-  yearsOfExperience: dto.years_of_experience,
-  level: dto.current_level ?? '',
-  location: dto.location?.name ?? '',
-  desiredPosition: dto.desired_position ?? '',
-  isOpenToWork: Boolean(dto.is_open_to_work),
-})
-
-const toTalentCV = (dto) => ({
-  id: dto.id,
-  title: dto.title,
-  fileName: dto.original_filename,
-  mimeType: dto.mime_type,
-  fileSize: dto.file_size,
-  updatedAt: dto.updated_at,
-})
-
-const toInvitationJob = (dto) => ({ id: dto.id, title: dto.title, status: dto.status })
-
-const toTalentInvitation = (dto) =>
-  dto && { id: dto.id, job: toInvitationJob(dto.job), status: dto.status, readAt: dto.read_at, createdAt: dto.created_at }
-
-export const toTalentProfile = (dto) => ({
-  candidate: toTalentCandidate(dto.candidate),
-  cv: toTalentCV(dto.cv),
-  invitation: toTalentInvitation(dto.invitation),
-})
-
-export const toTalent = (dto) => ({
-  candidate: toTalentCandidate(dto.candidate),
-  cv: toTalentCV(dto.cv),
-  score: dto.score,
-  breakdown: dto.breakdown,
-  matchedSkills: dto.matched_skills ?? [],
-  missingSkills: dto.missing_skills ?? [],
-  reasons: dto.reasons ?? [],
-  applicationId: dto.application_id ?? null,
-  invitation: toTalentInvitation(dto.invitation),
-})
-
-const toInvitationBase = (dto) => ({
-  id: dto.id,
-  sender: dto.sender && { fullName: dto.sender.full_name, position: dto.sender.position ?? '' },
-  message: dto.message ?? '',
-  status: dto.status,
-  readAt: dto.read_at,
-  respondedAt: dto.responded_at,
-  applicationId: dto.application_id ?? null,
-  createdAt: dto.created_at,
-})
-
-export const toInvitation = (dto) => ({ ...toInvitationBase(dto), job: toJob(dto.job) })
-
-export const toSentInvitation = (dto) => ({
-  ...toInvitationBase(dto),
-  job: toInvitationJob(dto.job),
-  candidate: {
-    id: dto.candidate.id,
-    fullName: dto.candidate.full_name,
-    headline: dto.candidate.headline ?? '',
-    level: dto.candidate.current_level ?? '',
-    yearsOfExperience: dto.candidate.years_of_experience,
-    location: dto.candidate.location?.name ?? '',
-  },
-})

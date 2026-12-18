@@ -2,7 +2,7 @@
 
 Textbox / combobox / ô số / giao diện chung / phân quyền: tests/generic (sinh từ tài liệu theo mẫu).
 File này: Ảnh đại diện (Profile_13..25, 314, 315), Ngày sinh (61..68), ràng buộc lương (212..214), switch
-(215..220, 318, 319), nút Lưu (222, 224, 225), Học vấn/Kinh nghiệm/Kỹ năng (226..231, 316, 317, 320),
+(215..217), nút Lưu (224, 225), Học vấn/Kinh nghiệm/Kỹ năng (226..231, 316, 317, 320),
 Đổi mật khẩu (265..267, 289..294, 310..313), Xóa tài khoản (295..300, 321, 322), luồng cập nhật (301..309, 323).
 
 Mỗi test dùng 1 tài khoản ứng viên mới tạo qua API (fresh) – không đụng tài khoản demo.
@@ -235,48 +235,7 @@ def test_profile_217_toggle_open_to_work(profile: ProfilePage, env):
     assert env.client.profile()["is_open_to_work"] is (not before)
 
 
-def _searchable_switch(profile):
-    return require(profile.form_root.get_by_role("switch", name="Cho phép nhà tuyển dụng tìm thấy hồ sơ"),
-                   'switch "Cho phép nhà tuyển dụng tìm thấy hồ sơ" trên trang Hồ sơ cá nhân')
-
-
-@pytest.mark.testcase("Profile_218")
-def test_profile_218_searchable_switch_display(profile: ProfilePage):
-    """Profile_218 - Switch "Cho phép nhà tuyển dụng tìm thấy hồ sơ" hiển thị đúng label."""
-    _searchable_switch(profile)
-
-
-@pytest.mark.testcase("Profile_219")
-def test_profile_219_searchable_default_off(profile: ProfilePage):
-    """Profile_219 - Mặc định tắt."""
-    expect(_searchable_switch(profile)).not_to_be_checked()
-
-
-@pytest.mark.parametrize("tc_id, turn_on", [("Profile_220", True), ("Profile_318", True), ("Profile_319", False)])
-def test_profile_searchable_toggle(profile: ProfilePage, env, recruiter, tc_id, turn_on, record_testcase):
-    """Profile_220/318/319 - Bật: hồ sơ xuất hiện trong Tìm ứng viên của NTD; tắt: NTD không tìm thấy."""
-    record_testcase(tc_id)
-    switch = _searchable_switch(profile)
-    if not turn_on:
-        switch.click()
-        profile.submit()
-    switch.click()  # bật (hoặc tắt lại)
-    resp = profile.submit()
-    assert resp is not None and resp.ok
-    found = recruiter.get("employer/talents/", params={"q": env.client.email})
-    names = [str(r) for r in (found.json().get("results", []) if found.ok else [])]
-    assert (env.client.full_name in " ".join(names)) is turn_on
-
-
-# ---------------------------------------------------------------- link / nút
-@pytest.mark.testcase("Profile_222")
-def test_profile_222_cv_link(profile: ProfilePage):
-    """Profile_222 - Nhấn text link "CV của tôi": chuyển đến màn hình CV của tôi."""
-    profile.cv_link.click()
-    expect(profile.page).to_have_url(re.compile(r"/cv/?$"))
-    expect(profile.page.get_by_role("heading", name="CV của tôi", level=1)).to_be_visible()
-
-
+# ---------------------------------------------------------------- nút
 @pytest.mark.testcase("Profile_224")
 def test_profile_224_save(profile: ProfilePage):
     """Profile_224 - Nhấn Lưu thay đổi: lưu dữ liệu, thông báo "Đã lưu thông tin hồ sơ."."""

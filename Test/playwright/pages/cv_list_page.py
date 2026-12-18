@@ -5,11 +5,8 @@ Locator lấy từ FE/frontend/src/pages/Candidate/ManageCVsPage.jsx:
   <a href="/create-cv">Tạo CV</a> <a href="/cv/new">Tải CV mới</a>
   flash: <div class="alert alert-success" role="status">     lỗi thao tác: <div class="alert alert-error" role="alert">
   skeleton: role="status" aria-label="Đang tải danh sách CV"
-  <section class="public-cv-panel"><h2 id="public-cv-title">Công khai CV cho nhà tuyển dụng</h2>
-     <input type="checkbox" role="switch" aria-labelledby="public-cv-title"><span class="switch-text">Đang bật|Đang tắt</span>
-     (chỉ hiển thị khi đã có CV chính)
   <ul aria-label="Danh sách CV"><li class="card cv-card">
-     <a class="cv-card-name" href="/cv/{id}/edit">{title}</a> Badge "CV chính" / "Đang công khai"
+     <a class="cv-card-name" href="/cv/{id}/edit">{title}</a> Badge "CV chính"
      <p class="cv-card-meta">{fileName} · {size} · Cập nhật {date}</p>
      Badge trạng thái bóc tách | "Chưa dùng để ứng tuyển" | link "Đã dùng cho N đơn"
      <a href="/cv-analysis?cvId=..">Xem điểm AI | Chấm điểm AI</a>
@@ -46,8 +43,6 @@ class CVListPage(BasePage):
         self.action_error = page.locator(".alert-error[role='alert']")
         self.skeleton = page.get_by_role("status", name="Đang tải danh sách CV")
         self.error_state = ErrorState(page)
-        self.public_switch = page.get_by_role("switch", name="Công khai CV cho nhà tuyển dụng")
-        self.public_switch_text = page.locator(".public-cv-panel .switch-text")
         self.cv_list = page.get_by_role("list", name="Danh sách CV")
         self.cards = self.cv_list.locator("> li")
         self.empty_title = page.get_by_role("heading", name="Bạn chưa có CV nào")
@@ -124,10 +119,6 @@ class CVListPage(BasePage):
         self.request_delete(title)
         with self.page.expect_response(lambda r: "/candidate/cvs/" in r.url and r.request.method == "DELETE"):
             self.dialog.confirm_button("Xóa CV").click()
-
-    def toggle_public(self) -> None:
-        with self.page.expect_response(lambda r: "/candidate/profile/" in r.url and r.request.method == "PATCH"):
-            self.public_switch.click()
 
     # ---------- Xem trước ----------
     def preview_region(self, title: str) -> Locator:

@@ -24,7 +24,7 @@ sheet "Đăng nhập, Đăng ký" và sheet "Ứng viên" (phần CV, Candidate_
 | **Các chức năng còn lại** – giao diện chung, phân quyền, trạng thái tải | (như trên) | `tests/generic/test_screens_common.py` |
 | Trang chủ, Tìm việc, Chi tiết tin, Công ty, 404 – nghiệp vụ riêng | Home_7..265 | `tests/function/test_public_function.py` |
 | Hồ sơ cá nhân – nghiệp vụ riêng | Profile_13..323 | `tests/function/test_profile_function.py` |
-| Việc làm phù hợp, Ứng tuyển, Đơn ứng tuyển, Thư mời, Yêu thích – nghiệp vụ riêng | Candidate_256..429 | `tests/function/test_candidate_jobs_function.py` |
+| Việc làm phù hợp, Ứng tuyển, Đơn ứng tuyển, Yêu thích – nghiệp vụ riêng | Candidate_256..429 | `tests/function/test_candidate_jobs_function.py` |
 | Nhà tuyển dụng – nghiệp vụ riêng | Recruiter_13..766 | `tests/function/test_recruiter_function.py` |
 | Admin – nghiệp vụ riêng | Admin_14..178 | `tests/function/test_admin_function.py` |
 
@@ -47,7 +47,7 @@ Kiểm tra độ phủ (TC nào trong tài liệu chưa có test): `python -m ut
 Quy ước kết quả:
 - **FAIL "Thiếu tính năng theo tài liệu: ..."**: màn hình không có thành phần tài liệu mô tả (vd. Ảnh đại diện, Xóa
   tài khoản, AI sàng lọc) – lỗi ứng dụng so với tài liệu, không phải lỗi script.
-- **SKIP "MÔI TRƯỜNG: ..."**: backend chưa có API (Thư mời ứng tuyển, Tìm ứng viên, AI) – bật API rồi chạy lại.
+- **SKIP "MÔI TRƯỜNG: ..."**: backend chưa bật API AI – bật API rồi chạy lại.
 - **SKIP "MANUAL: ..."**: cảm quan giao diện, chờ hết hạn theo thời gian thực, giả lập dịch vụ phía backend.
 - **SKIP "DỮ LIỆU: ..."**: môi trường không đủ dữ liệu cho điều kiện (vd. chưa đủ bản ghi để có trang 2).
 
@@ -151,7 +151,7 @@ pytest -k Candidate_86
 ```bash
 pytest -m "home or jobs or job_detail or companies"   # sheet Trang chủ
 pytest -m profile                                      # Hồ sơ cá nhân
-pytest -m "recommended_jobs or apply or my_applications or invitations or favorites"   # Ứng viên phần còn lại
+pytest -m "recommended_jobs or apply or my_applications or favorites"   # Ứng viên phần còn lại
 pytest -m recruiter                                    # Nhà tuyển dụng
 pytest -m admin                                        # Admin
 pytest -m generic                                      # chỉ các test sinh theo mẫu
