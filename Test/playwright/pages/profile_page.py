@@ -9,7 +9,8 @@ PasswordInput.jsx
     #salaryMin, #salaryMax (min 0, step 0.5), switch "Đang tìm việc", button "Lưu thay đổi"
     -> PATCH /candidate/profile/ ; thông báo .alert role=status "Đã lưu thông tin hồ sơ." | role=alert lỗi
   Form đổi mật khẩu (form.card có h2 "Đổi mật khẩu"): #currentPassword, #newPassword, #confirmPassword
-    (nút "Hiện mật khẩu"/"Ẩn mật khẩu"), button "Đổi mật khẩu" -> POST /auth/change-password/
+    (nút "Hiện mật khẩu"/"Ẩn mật khẩu"), #newPassword-hint (gợi ý chính sách mật khẩu, utils/passwordPolicy.js),
+    button "Đổi mật khẩu" -> POST /auth/change-password/ ; lỗi role=alert, thành công role=status
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ from playwright.sync_api import Locator, Page, expect
 
 from pages.components import AppShell
 from pages.form_base import FormPage
+from utils.auth_api import change_password
 
 # Trường hồ sơ -> khóa trong response GET /candidate/profile/
 PROFILE_KEYS = {
@@ -118,6 +120,12 @@ class ChangePasswordSection(FormPage):
         raw, stripped = sent["new"], sent["new"].strip()
         ok = api.post("auth/login/", data={"email": self.env.client.email, "password": stripped}).ok
         return stripped if ok else raw
+
+    def set_account_password(self, password: str) -> None:
+        """Đổi mật khẩu tài khoản đang đăng nhập qua API (tiền điều kiện), cập nhật env.client.password."""
+        client = self.env.client
+        change_password(client.api, client.access, client.password, password)
+        client.password = password
 
     def fill_required(self, exclude: str = "") -> None:
         self._exclude = exclude

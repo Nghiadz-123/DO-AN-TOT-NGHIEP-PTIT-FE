@@ -27,6 +27,7 @@ sheet "Đăng nhập, Đăng ký" và sheet "Ứng viên" (phần CV, Candidate_
 | Việc làm phù hợp, Ứng tuyển, Đơn ứng tuyển, Yêu thích – nghiệp vụ riêng | Candidate_256..429 | `tests/function/test_candidate_jobs_function.py` |
 | Nhà tuyển dụng – nghiệp vụ riêng | Recruiter_13..766 | `tests/function/test_recruiter_function.py` |
 | Admin – nghiệp vụ riêng | Admin_14..178 | `tests/function/test_admin_function.py` |
+| **Chính sách mật khẩu + thời điểm đổi mật khẩu gần nhất** (đăng ký, đổi mật khẩu ứng viên / NTD, API `GET /auth/password-last-changed/`) | Login_257..266, Profile_324..337, Recruiter_767..769 | `tests/function/test_password_policy_function.py` (`pytest -m password_policy`) |
 
 ## Engine test chung (sheet Trang chủ, Hồ sơ cá nhân, Ứng viên phần còn lại, Nhà tuyển dụng, Admin)
 
@@ -98,6 +99,7 @@ pytest -m register           # chỉ Đăng ký
 pytest -m "register and recruiter"   # Đăng ký Nhà tuyển dụng
 pytest -m smoke              # bộ nhanh
 pytest -k Login_142          # theo Test Case ID
+pytest -m password_policy    # chính sách mật khẩu + API thời điểm đổi mật khẩu gần nhất
 pytest --headed              # xem trình duyệt chạy
 pytest --env=staging         # môi trường khác (config/environments.yaml)
 ```
@@ -114,6 +116,14 @@ mở bằng Chrome/Edge, không xem bằng khung preview tĩnh. Mỗi lần ch�
 Trace khi fail: `test-results/` (mở bằng `playwright show-trace <file.zip>`).
 
 ## Lưu ý
+
+- Chính sách mật khẩu (BE `apps/accounts/validators.py`, FE `src/utils/passwordPolicy.js`): tối thiểu 8 ký tự, có chữ in
+  hoa + chữ số + ký tự đặc biệt, không chứa tên tài khoản (phần trước @ của email), không trùng mật khẩu đã dùng trong
+  30 ngày. Dữ liệu test (mật khẩu mẫu, câu thông báo) ở `test_data/register.json` > `messages`, `password_policy`;
+  mẫu html cho ô mật khẩu ở `test_data/common.json` > `formats.html_password`.
+- Sửa KBKTCN bằng script: `FE/Test/tools/kbktcn_password_policy.py` (nội dung) + `apply_kbktcn_changes.ps1` (áp qua Excel
+  để giữ định dạng và tính lại cột Mã TC – `utils/kbktcn.py` đọc giá trị đã tính của công thức; lưu bằng openpyxl sẽ
+  mất giá trị này).
 
 - `pytest.ini` dùng `--browser-channel=chromium` vì headless shell mặc định luôn trả thông báo
   validation tiếng Anh, không so được với "Vui lòng điền vào trường này".

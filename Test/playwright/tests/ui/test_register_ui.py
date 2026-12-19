@@ -218,7 +218,8 @@ def test_field_only_spaces(open_register, role, field, tc_id, case, record_testc
     """Nhập toàn khoảng trắng (các trường khác hợp lệ), nhấn Đăng ký -> đăng ký không thành công:
     - Email: trình duyệt chặn, "Vui lòng điền vào trường này."
     - Họ tên / Tên công ty: "Trường này không được bỏ trống."
-    - Mật khẩu < 8 space: "Mật khẩu phải có ít nhất 8 ký tự."; >= 8 space (xác nhận giống): "Trường này không được bỏ trống."
+    - Mật khẩu < 8 space: "Mật khẩu phải có ít nhất 8 ký tự."; >= 8 space (xác nhận giống):
+      "Mật khẩu phải chứa ít nhất một chữ in hoa, một chữ số và một ký tự đặc biệt." (dấu cách không là ký tự đặc biệt)
     - Xác nhận mật khẩu: "Mật khẩu xác nhận không khớp."
     """
     record_testcase(tc_id)
@@ -337,10 +338,11 @@ def test_email_invalid_format(open_register, role, tc_id, case, record_testcase)
     [p for p in field_list_params("minlength", [MINLENGTH + 1, MINLENGTH, MINLENGTH - 1])],
 )
 def test_password_minlength(open_register, role, field, tc_id, length, record_testcase):
-    """minlength 8: > 8 và = 8 ký tự cho phép nhập; < 8 -> "Mật khẩu phải có ít nhất 8 ký tự"."""
+    """minlength 8: > 8 và = 8 ký tự (đủ chữ in hoa, chữ số, ký tự đặc biệt) cho phép nhập;
+    < 8 -> "Mật khẩu phải có ít nhất 8 ký tự" (độ dài được kiểm tra trước độ phức tạp)."""
     record_testcase(tc_id)
     reg = open_register(role)
-    password = ("Ab1" + "x" * length)[:length]
+    password = (DATA["passwords"]["minlength_base"] + "x" * length)[:length]
 
     if length >= MINLENGTH:
         reg.password_input.fill(password)
@@ -359,10 +361,11 @@ def test_password_minlength(open_register, role, field, tc_id, length, record_te
 
 @pytest.mark.parametrize("role,tc_id", single_params("password", "format_valid"))
 def test_password_format_valid(open_register, role, tc_id, record_testcase):
-    """Login_119 / Login_227 - Mật khẩu có chữ cái và số -> nhập thành công, không báo lỗi."""
+    """Login_119 / Login_227 - Mật khẩu có chữ in hoa, chữ thường, chữ số và ký tự đặc biệt -> nhập thành công,
+    không báo lỗi."""
     record_testcase(tc_id)
     reg = open_register(role)
-    pw = DATA["passwords"]["valid_letters_digits"]
+    pw = DATA["passwords"]["valid_policy"]
     reg.password_input.fill(pw)
 
     expect(reg.password_input).to_have_value(pw)
@@ -371,8 +374,8 @@ def test_password_format_valid(open_register, role, tc_id, record_testcase):
 
 @pytest.mark.parametrize("role,tc_id", single_params("password", "no_letter"))
 def test_password_no_letter(open_register, role, tc_id, record_testcase):
-    """Login_120 / Login_228 - Mật khẩu không chứa chữ cái, nhấn Đăng ký -> "Mật khẩu này hoàn toàn là số."
-    (Dùng chuỗi số không nằm trong danh sách mật khẩu phổ biến, nếu không sẽ ra "Mật khẩu này quá phổ biến.")"""
+    """Login_120 / Login_228 - Mật khẩu chỉ gồm chữ số, nhấn Đăng ký ->
+    "Mật khẩu phải chứa ít nhất một chữ in hoa và một ký tự đặc biệt." (FE chặn, không gửi API)."""
     record_testcase(tc_id)
     reg = open_register(role)
     pw = DATA["passwords"]["no_letter"]
@@ -386,16 +389,19 @@ def test_password_no_letter(open_register, role, tc_id, record_testcase):
 
 
 @pytest.mark.parametrize("role,tc_id", single_params("password", "no_digit"))
-def test_password_no_digit_allowed(open_register, role, tc_id, record_testcase):
-    """Login_121 / Login_229 - Mật khẩu không chứa số -> nhập thành công, không báo lỗi
-    (hệ thống không bắt buộc mật khẩu chứa chữ số)."""
+def test_password_no_digit(open_register, role, tc_id, record_testcase):
+    """Login_121 / Login_229 - Mật khẩu không chứa chữ số, nhấn Đăng ký -> "Mật khẩu phải chứa ít nhất một chữ số.",
+    đăng ký không thành công (chính sách mật khẩu bắt buộc chữ in hoa, chữ số, ký tự đặc biệt)."""
     record_testcase(tc_id)
     reg = open_register(role)
     pw = DATA["passwords"]["no_digit"]
-    reg.password_input.fill(pw)
+    reg.fill_form(valid_register_form(role, password=pw, confirm_password=pw))
+    reg.submit()
+    reg.wait_submit_outcome()
 
-    expect(reg.password_input).to_have_value(pw)
-    expect(reg.error_alert).to_be_hidden()
+    expect(reg.page, f"Mật khẩu '{pw}' không có chữ số nhưng đăng ký thành công").to_have_url(RegisterPage.URL_PATTERN)
+    feedback = reg.alert_text()
+    assert MSG["password_no_digit"] in feedback, f"Mong đợi '{MSG['password_no_digit']}', thực tế '{feedback}'"
 
 
 # ======================================================================== Xác nhận mật khẩu

@@ -284,7 +284,8 @@ def test_profile_skills(profile: ProfilePage, tc_id, record_testcase):
 @pytest.mark.parametrize("tc_id, length, ok", [("Profile_265", 9, True), ("Profile_266", 8, True), ("Profile_267", 7, False),
                                                ("Profile_313", 7, False)])
 def test_profile_new_password_minlength(profile: ProfilePage, env, tc_id, length, ok, record_testcase):
-    """Profile_265..267, 313 - Mật khẩu mới >= 8 ký tự: cho phép; < 8: "Mật khẩu mới phải có ít nhất 8 ký tự."."""
+    """Profile_265..267, 313 - Mật khẩu mới >= 8 ký tự (đủ chữ in hoa, chữ số, ký tự đặc biệt): cho phép;
+    < 8: "Mật khẩu phải có ít nhất 8 ký tự." (FE utils/passwordPolicy.js, không gửi yêu cầu đổi)."""
     record_testcase(tc_id)
     pw = profile.password
     new = ("Aa@1" * 5)[:length]
@@ -294,7 +295,7 @@ def test_profile_new_password_minlength(profile: ProfilePage, env, tc_id, length
         env.client.password = new
     else:
         assert resp is None, "Mật khẩu < 8 ký tự vẫn gửi yêu cầu đổi"
-        expect(pw.form_root.get_by_role("alert")).to_contain_text("Mật khẩu mới phải có ít nhất 8 ký tự")
+        expect(pw.form_root.get_by_role("alert")).to_have_text("Mật khẩu phải có ít nhất 8 ký tự.")
 
 
 @pytest.mark.testcase("Profile_289")
@@ -352,20 +353,20 @@ def test_profile_change_password_success(profile: ProfilePage, env, page: Page, 
 
 @pytest.mark.testcase("Profile_311")
 def test_profile_311_wrong_current_password(profile: ProfilePage):
-    """Profile_311 - Sai mật khẩu hiện tại: thông báo, không đổi."""
+    """Profile_311 - Sai mật khẩu hiện tại: "Mật khẩu hiện tại không đúng.", không đổi."""
     pw = profile.password
     resp = pw.change("Sai@123456", NEW_PASSWORD)
     assert resp is not None and not resp.ok
-    expect(pw.form_root.get_by_role("alert")).to_be_visible()
+    expect(pw.form_root.get_by_role("alert")).to_contain_text("Mật khẩu hiện tại không đúng.")
 
 
 @pytest.mark.testcase("Profile_312")
 def test_profile_312_same_as_current(profile: ProfilePage, env):
-    """Profile_312 - Mật khẩu mới trùng mật khẩu hiện tại: thông báo phải khác mật khẩu hiện tại."""
+    """Profile_312 - Mật khẩu mới trùng mật khẩu hiện tại: "Mật khẩu mới phải khác mật khẩu hiện tại.", không gửi."""
     pw = profile.password
     resp = pw.change(env.client.password, env.client.password)
-    assert resp is None or not resp.ok, "Cho phép đặt mật khẩu mới trùng mật khẩu hiện tại"
-    expect(pw.form_root.get_by_role("alert")).to_be_visible()
+    assert resp is None, "Mật khẩu mới trùng mật khẩu hiện tại vẫn gửi yêu cầu đổi"
+    expect(pw.form_root.get_by_role("alert")).to_have_text("Mật khẩu mới phải khác mật khẩu hiện tại.")
 
 
 # ---------------------------------------------------------------- xóa tài khoản
