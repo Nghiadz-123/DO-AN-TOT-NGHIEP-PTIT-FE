@@ -191,9 +191,17 @@ def check_fmt(ctx: WidgetCtx):
 
 
 def check_fmt_html(ctx: WidgetCtx):
-    """Nhập HTML: cho phép nhập; sau khi lưu / tìm kiếm hiển thị dạng text, không thực thi mã."""
+    """Nhập HTML: cho phép nhập; sau khi lưu / tìm kiếm hiển thị dạng text, không thực thi mã.
+
+    Ô mật khẩu: mẫu html vẫn đủ chính sách mật khẩu (chữ in hoa, chữ số, ký tự đặc biệt). Ô "Mật khẩu hiện tại":
+    đặt trước mật khẩu tài khoản thành chính mẫu html (qua API) để lần đổi mật khẩu qua giao diện hợp lệ.
+    """
     page = ctx.page
     value = FORMATS["html"]
+    if ctx.widget.kind == "password":
+        value = FORMATS["html_password"]
+        if ctx.widget.key == "current" and hasattr(ctx.po, "set_account_password"):
+            ctx.po.set_account_password(value)
     ctx.loc.fill(value)
     expect(ctx.loc).to_have_value(value)
     if ctx.is_form:

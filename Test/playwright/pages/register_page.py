@@ -43,6 +43,7 @@ class RegisterPage(BasePage):
         self.confirm_password_input = self.form.get_by_label("Xác nhận mật khẩu", exact=True)
         self.password_toggle = self.form.locator("button[aria-controls='password']")
         self.confirm_password_toggle = self.form.locator("button[aria-controls='confirmPassword']")
+        self.password_hint = page.locator("#password-hint")  # gợi ý chính sách mật khẩu (utils/passwordPolicy.js)
         # Nhãn nút đổi thành "Đang tạo tài khoản..." khi đang gửi -> dùng type=submit
         self.submit_button = self.form.locator("button[type='submit']")
         self.login_link = self.form.get_by_role("link", name="Đăng nhập")

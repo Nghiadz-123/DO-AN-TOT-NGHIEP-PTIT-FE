@@ -1,12 +1,18 @@
 {
   "_comment": "Test data Đăng ký (KBKTCN_ATS_WEB_v1.0.xlsx - sheet 'Đăng nhập, Đăng ký'). Ứng viên: Login_58..148, Nhà tuyển dụng: Login_149..256. Mã TC sinh theo đúng bố cục từng khối trường trong tài liệu.",
   "messages": {
-    "_comment": "Expected Result theo KBKTCN_ATS_WEB_v1.0.xlsx (bản cập nhật 04/11/2026 10:25).",
+    "_comment": "Expected Result theo KBKTCN_ATS_WEB_v1.0.xlsx (cập nhật 02/12/2026: chính sách mật khẩu mới – apps/accounts/validators.py, FE utils/passwordPolicy.js).",
     "required_field": "Vui lòng điền vào trường này.",
     "blank_field": "Trường này không được bỏ trống.",
     "invalid_email_server": "Nhập một địa chỉ email hợp lệ.",
     "password_min": "Mật khẩu phải có ít nhất 8 ký tự.",
-    "password_no_letter": "Mật khẩu này hoàn toàn là số.",
+    "password_no_letter": "Mật khẩu phải chứa ít nhất một chữ in hoa và một ký tự đặc biệt.",
+    "password_no_digit": "Mật khẩu phải chứa ít nhất một chữ số.",
+    "password_no_upper": "Mật khẩu phải chứa ít nhất một chữ in hoa.",
+    "password_no_special": "Mật khẩu phải chứa ít nhất một ký tự đặc biệt.",
+    "password_too_simple": "Mật khẩu phải chứa ít nhất một chữ in hoa, một chữ số và một ký tự đặc biệt.",
+    "password_contains_username": "Mật khẩu không được giống hoặc chứa tên tài khoản (phần trước @ của email).",
+    "password_hint": "Tối thiểu 8 ký tự, gồm chữ in hoa, chữ số và ký tự đặc biệt; không chứa tên tài khoản (phần trước @ của email).",
     "confirm_mismatch_field": "Mật khẩu xác nhận không khớp.",
     "confirm_mismatch_function": "Mật khẩu xác nhận không khớp.",
     "email_exists": "Email đã được sử dụng."
@@ -83,9 +89,11 @@
     ]
   },
   "passwords": {
+    "_comment": "Login_119/227 hợp lệ; Login_120/228 chỉ gồm số; Login_121/229 thiếu chữ số. minlength_base: tiền tố đủ chữ in hoa + chữ số + ký tự đặc biệt.",
     "no_letter": "20262027202820",
     "no_digit": "Abcdefgh!xyz",
-    "valid_letters_digits": "Abc12345xyz"
+    "valid_policy": "Abc@12345xyz",
+    "minlength_base": "Ab1!"
   },
   "duplicate_email_role": "candidate",
   "home_after_register": {
@@ -410,7 +418,7 @@
         "value": "        ",
         "confirm_same": true,
         "expect": "alert",
-        "message": "blank_field"
+        "message": "password_too_simple"
       }
     ],
     "confirm_password": [
@@ -419,6 +427,70 @@
         "value": "     ",
         "expect": "alert",
         "message": "confirm_mismatch_field"
+      }
+    ]
+  },
+  "password_policy": {
+    "_comment": "Login_257..266 (sheet 'Đăng nhập, Đăng ký', nhóm 'Chính sách mật khẩu khi đăng ký'). email_user: phần trước @ của email đăng ký ({uniq} = chuỗi duy nhất trong tên miền). message: khóa trong messages; null = đăng ký thành công.",
+    "hint": "Login_257",
+    "cases": [
+      {
+        "tc": "Login_258",
+        "role": "candidate",
+        "password": "kho-doan-2026",
+        "message": "password_no_upper"
+      },
+      {
+        "tc": "Login_259",
+        "role": "candidate",
+        "password": "SecurePass2026",
+        "message": "password_no_special"
+      },
+      {
+        "tc": "Login_260",
+        "role": "candidate",
+        "password": "Secure pass 2026",
+        "message": "password_no_special"
+      },
+      {
+        "tc": "Login_261",
+        "role": "candidate",
+        "password": "khodoanlam",
+        "message": "password_too_simple"
+      },
+      {
+        "tc": "Login_262",
+        "role": "candidate",
+        "email_user": "cucle",
+        "password": "Cuc.Le@2026",
+        "message": "password_contains_username"
+      },
+      {
+        "tc": "Login_263",
+        "role": "candidate",
+        "email_user": "cucle",
+        "password": "{EMAIL_MIXED_CASE}",
+        "message": "password_contains_username"
+      },
+      {
+        "tc": "Login_264",
+        "role": "candidate",
+        "email_user": "an",
+        "password": "Bánh-an!2026",
+        "message": null
+      },
+      {
+        "tc": "Login_265",
+        "role": "candidate",
+        "password": "Đà-Lạt#2026",
+        "message": null
+      },
+      {
+        "tc": "Login_266",
+        "role": "recruiter",
+        "email_user": "cucle",
+        "password": "Cuc.Le@2026",
+        "message": "password_contains_username"
       }
     ]
   }

@@ -1,5 +1,5 @@
 {
-  "_comment": "Dữ liệu dùng chung cho engine test (tests/generic): giá trị mẫu cho các kiểm tra định dạng / tìm kiếm. Câu thông báo mong đợi đọc trực tiếp từ KBKTCN (cột Kết quả mong muốn).",
+  "_comment": "Dữ liệu dùng chung cho engine test (tests/generic): giá trị mẫu cho các kiểm tra định dạng / tìm kiếm. html_password: mẫu html cho ô mật khẩu, vẫn đủ chữ in hoa + chữ số + ký tự đặc biệt theo chính sách mật khẩu. Câu thông báo mong đợi đọc trực tiếp từ KBKTCN (cột Kết quả mong muốn).",
   "formats": {
     "lower": "nguyen minh anh",
     "upper": "NGUYEN MINH ANH",
@@ -8,6 +8,7 @@
     "digits": "0123456789",
     "special": "!@#$%^&*()_+-=[]{};:,./?",
     "html": "<b>bold</b><img src=x onerror=\"window.__xss=1\">",
+    "html_password": "<b>Bold1</b><img src=x onerror=\"window.__xss=1\">",
     "emoji": "Nguyễn 😀🎉"
   },
   "search_specials": ["%", "_", "'", "\""],

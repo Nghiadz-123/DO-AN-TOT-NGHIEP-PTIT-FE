@@ -1053,7 +1053,7 @@ def test_recruiter_save_account(account, employer, page: Page, tc_id, record_tes
 
 
 @pytest.mark.parametrize("tc_id, new, confirm, message", [
-    ("Recruiter_758", "Aa@1234", "Aa@1234", "Mật khẩu mới phải có ít nhất 8 ký tự."),
+    ("Recruiter_758", "Aa@1234", "Aa@1234", "Mật khẩu phải có ít nhất 8 ký tự."),
     ("Recruiter_759", "NewAuto@12345", "Khac@12345", "Mật khẩu xác nhận không khớp."),
 ])
 def test_recruiter_password_validation(account, employer, tc_id, new, confirm, message, record_testcase):

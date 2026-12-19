@@ -1,6 +1,8 @@
 """Gọi API auth của backend để tạo tiền điều kiện (tài khoản có sẵn, đổi mật khẩu...)."""
 from __future__ import annotations
 
+from datetime import datetime
+
 from playwright.sync_api import APIRequestContext
 
 from utils.rate_limit import AuthRateLimiter
@@ -24,3 +26,17 @@ def change_password(api: APIRequestContext, access: str, current: str, new: str)
         headers={"Authorization": f"Bearer {access}"},
     )
     assert resp.ok, f"Không đổi được mật khẩu: {resp.status} {resp.text()}"
+
+
+PASSWORD_LAST_CHANGED = "auth/password-last-changed/"
+
+
+def password_last_changed(client) -> datetime | None:
+    """GET /auth/password-last-changed/: thời điểm tài khoản (client: ApiClient đã đăng nhập) đổi mật khẩu gần nhất.
+
+    None = chưa đổi lần nào kể từ khi đăng ký.
+    """
+    resp = client.get(PASSWORD_LAST_CHANGED)
+    assert resp.ok, f"API thời điểm đổi mật khẩu gần nhất trả {resp.status}: {resp.text()[:300]}"
+    value = resp.json()["last_changed_at"]
+    return datetime.fromisoformat(value) if value else None
