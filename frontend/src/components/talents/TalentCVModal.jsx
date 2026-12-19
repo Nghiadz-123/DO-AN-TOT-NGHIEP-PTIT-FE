@@ -62,7 +62,7 @@ export default function TalentCVModal({ candidate, onClose }) {
         </div>
       )}
       {!file && !error && <Loading text="Đang tải CV..." />}
-      {viewable && <iframe className="cv-viewer" src={file.url} title={`CV ${candidate.fullName}`} />}
+      {viewable && <iframe className="cv-viewer" src={`${file.url}#toolbar=0&navpanes=0&view=FitH&zoom=page-width`} title={`CV ${candidate.fullName}`} />}
       {file && !viewable && (
         <div className="empty-state">
           <span className="empty-state-icon">

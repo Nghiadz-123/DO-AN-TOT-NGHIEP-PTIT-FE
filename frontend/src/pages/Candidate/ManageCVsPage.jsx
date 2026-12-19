@@ -319,7 +319,7 @@ export default function ManageCVsPage() {
             </div>
           </div>
           {preview.url ? (
-            <iframe className="cv-viewer" src={`${preview.url}#view=FitH`} title={`Xem CV ${preview.cv.title}`} />
+            <iframe className="cv-viewer" src={`${preview.url}#toolbar=0&navpanes=0&view=FitH&zoom=page-width`} title={`Xem CV ${preview.cv.title}`} />
           ) : (
             <DocxViewer blob={preview.blob} title={preview.cv.title} />
           )}

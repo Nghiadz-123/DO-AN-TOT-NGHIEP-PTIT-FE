@@ -183,7 +183,7 @@ function CvPanel({ app, cvFile, cvError }) {
       ) : !cvFile ? (
         <Loading text="Đang tải CV..." />
       ) : cvFile.viewable ? (
-        <iframe className="cv-viewer cv-viewer-tall" src={cvFile.url} title={`CV ${candidate.fullName}`} />
+        <iframe className="cv-viewer cv-viewer-tall" src={`${cvFile.url}#toolbar=0&navpanes=0&view=FitH&zoom=page-width`} title={`CV ${candidate.fullName}`} />
       ) : (
         <div className="empty-state">
           <span className="empty-state-icon">
